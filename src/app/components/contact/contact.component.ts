@@ -170,6 +170,8 @@ export class ContactComponent {
       if (!res.ok || !result.success) throw new Error(result.error || `HTTP ${res.status}`);
 
       this.status.set('sent');
+      // Vercel Web Analytics: count the lead, with the business type only (no personal details).
+      (window as unknown as { va?: (e: string, d: object) => void }).va?.('event', { name: 'Lead', data: { businessType: this.businessType() || 'not given' } });
       this.tried.set(false);
       for (const s of [this.firstName, this.lastName, this.email, this.phone, this.businessType, this.message]) s.set('');
       // The kit's picker marker does not see programmatic resets; ask it to re-measure.

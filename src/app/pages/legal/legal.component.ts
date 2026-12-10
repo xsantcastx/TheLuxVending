@@ -36,14 +36,14 @@ import { AREA, BUSINESS } from '../../locations';
             <h2>Who helps us</h2>
             <p>These services handle data for us, only to provide their service:</p>
             <ul>
-              <li>Vercel hosts the site and receives the form.</li>
+              <li>Vercel hosts the site, receives the form, and counts visits with Vercel Web Analytics. It records the page, the referring site, and the country, device and browser type. It sets no cookies and does not identify you.</li>
               <li>Brevo delivers each form to our inbox by email.</li>
               <li>Microsoft hosts our email.</li>
               <li>Google Fonts and Cloudflare (cdnjs) deliver the site's fonts and code. Your browser connects to them when the page loads, so they receive your IP address.</li>
             </ul>
 
             <h2>Cookies and storage</h2>
-            <p>We do not set cookies. If you switch between the light and dark look, your choice is saved in your browser's local storage, on your device only, so the site remembers it. You can clear it in your browser settings.</p>
+            <p>We do not set cookies, and our visit counting does not use them. If you switch between the light and dark look, your choice is saved in your browser's local storage, on your device only, so the site remembers it. You can clear it in your browser settings.</p>
 
             <h2>How long we keep it</h2>
             <p>We keep an enquiry as long as we need it to answer you and, if we work together, for as long as our agreement runs and the law requires. Then we delete it.</p>
