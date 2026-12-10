@@ -1,9 +1,8 @@
-// Vercel Function: receives the "Check eligibility" form and emails it.
-// Replaces the Firebase Cloud Function `submitContactForm` (functions/src/index.ts).
+// Vercel Function: receives the "Check eligibility" form and emails it through Brevo.
 // Env vars (set in Vercel → Project → Settings → Environment Variables):
-//   EXCHANGE_EMAIL, EXCHANGE_PASSWORD  Office 365 mailbox that sends the email
-//   EMAIL_TO                           where new leads go
-import nodemailer from 'nodemailer';
+//   BREVO_API_KEY  Brevo → SMTP & API → API keys
+//   EMAIL_FROM     sender, an address on the domain authenticated in Brevo (theluxvending.com)
+//   EMAIL_TO       where new leads go
 
 interface ContactFormData {
   firstName: string;
@@ -45,39 +44,40 @@ export async function POST(request: Request): Promise<Response> {
     return json({ success: false, error: 'Missing required fields: firstName, lastName, email' }, 400);
   }
 
-  const { EXCHANGE_EMAIL, EXCHANGE_PASSWORD, EMAIL_TO } = process.env;
-  if (!EXCHANGE_EMAIL || !EXCHANGE_PASSWORD || !EMAIL_TO) {
-    console.error('Contact form: email is not configured (EXCHANGE_EMAIL, EXCHANGE_PASSWORD, EMAIL_TO).');
+  const { BREVO_API_KEY, EMAIL_FROM, EMAIL_TO } = process.env;
+  if (!BREVO_API_KEY || !EMAIL_FROM || !EMAIL_TO) {
+    console.error('Contact form: email is not configured (BREVO_API_KEY, EMAIL_FROM, EMAIL_TO).');
     return json({ success: false, error: 'Email is not configured' }, 500);
   }
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.office365.com',
-      port: 587,
-      secure: false, // STARTTLS
-      auth: { user: EXCHANGE_EMAIL, pass: EXCHANGE_PASSWORD },
-    });
-
-    await transporter.sendMail({
-      from: EXCHANGE_EMAIL,
-      to: EMAIL_TO,
-      replyTo: data.email,
-      subject: `New ${data.location ? data.location + ' ' : ''}lead: ${data.firstName} ${data.lastName}`.replace(/[\r\n]/g, ' '),
-      html: `
+  const name = `${data.firstName} ${data.lastName}`;
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { email: EMAIL_FROM, name: 'TheLuxVending website' },
+      to: EMAIL_TO.split(',').map((e) => ({ email: e.trim() })).filter((e) => e.email),
+      replyTo: { email: data.email, name },
+      subject: `New ${data.location ? data.location + ' ' : ''}lead: ${name}`.replace(/[\r\n]/g, ' '),
+      htmlContent: `
         <p><strong>Area:</strong> ${esc(data.location) || '—'}</p>
-        <p><strong>Name:</strong> ${esc(data.firstName)} ${esc(data.lastName)}</p>
+        <p><strong>Name:</strong> ${esc(name)}</p>
         <p><strong>Email:</strong> ${esc(data.email)}</p>
         <p><strong>Phone:</strong> ${esc(data.phone) || '—'}</p>
         <p><strong>Business:</strong> ${esc(data.businessType) || '—'}</p>
         <p><strong>Message:</strong><br/>${esc(data.message).replace(/\n/g, '<br/>') || '—'}</p>
       `,
-    });
+    }),
+  }).catch((err) => {
+    console.error('Contact form: could not reach Brevo', err);
+    return null;
+  });
 
-    console.log('Contact form sent for', data.email);
-    return json({ success: true, message: 'Form submitted successfully' });
-  } catch (err) {
-    console.error('Contact form: sending failed', err);
+  if (!res || !res.ok) {
+    console.error('Contact form: Brevo refused the email', res?.status, res ? await res.text() : '');
     return json({ success: false, error: 'Could not send' }, 502);
   }
+
+  console.log('Contact form sent for', data.email);
+  return json({ success: true, message: 'Form submitted successfully' });
 }

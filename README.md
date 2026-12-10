@@ -30,9 +30,9 @@ Environment variables (Vercel → Project → Settings → Environment Variables
 
 | Name | What |
 |---|---|
-| `EXCHANGE_EMAIL` | Office 365 mailbox that sends lead emails |
-| `EXCHANGE_PASSWORD` | Its password or app password |
-| `EMAIL_TO` | Where new leads are sent |
+| `BREVO_API_KEY` | Brevo → SMTP & API → API keys. Lead emails are sent through Brevo's API |
+| `EMAIL_FROM` | Sender address on theluxvending.com (the domain is authenticated in Brevo) |
+| `EMAIL_TO` | Where new leads are sent (several allowed, comma-separated) |
 
 Without them the form returns an error and the visitor is asked to call instead.
 
