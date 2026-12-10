@@ -1,18 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-key="luxvending-theme">
 <head>
   <meta charset="utf-8">
-  <title>TheLuxVending | Put Your Floor Space to Work</title>
-  <meta name="description" content="We install and service ATMs, claw machines, and vending machines. You provide the space—collect your share monthly. Local • Reliable • Hassle‑Free.">
+  <title>TheLuxVending | Put your floor space to work</title>
+  <meta name="description" content="We install and service ATMs, claw machines and vending machines in Stamford and nearby. You provide the space and collect your share each month.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4f6">
+  <!-- Sets the theme before the first paint. Keep it inline and before the stylesheets. -->
+  <script>(function(){var d=document.documentElement,k=d.getAttribute('data-theme-key')||'theme',t=null;d.className+=' pre';try{t=localStorage.getItem(k)}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t);setTimeout(function(){d.classList.remove('pre')},2500)})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/assets/logoi.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/logoi.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logoi.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/logoi.png">
-  <link rel="mask-icon" href="/assets/logoi.png" color="#10b981">
 </head>
-<body class="theme-dark accent-green">
+<body>
   <app-root></app-root>
+  <!-- Motion (motion.dev) global build: kit.js uses it for springs when present. Deferred so it never blocks parsing; it still runs before the app. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/motion/15.0.2/motion.min.js" integrity="sha512-u83Ixyu/An7mOJDz/RkmwAc5YtdvxiaGUxx3W62nCwSU1B5sIAEy53TOZ1WgEbkhFmxJ1+qQ2cOWjcnia4VE7A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>

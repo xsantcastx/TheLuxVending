@@ -1,0 +1,72 @@
+/* House style: tokens. Version 1.1.0
+   Every colour in a page comes from one of these names. Each has a Light and a Dark value.
+   Brand: TheLuxVending emerald (checked with tools/contrast.mjs, all pass). To brand a site, change only the BRAND block (five values) and check it with tools/contrast.mjs. */
+
+:root{
+  /* ---- BRAND: change these per site ---- */
+  --brand:#047857;        /* buttons, links, ticks, active states */
+  --brand-deep:#065f46;   /* hover and pressed */
+  --on-brand:#ffffff;     /* text on a brand fill */
+  --accent:#34d399;       /* the light tint of the brand: icons on dark panels. Same value in both themes. */
+  /* ---- end BRAND ---- */
+  /* logo and product photos sit on white in both themes (site addition, not a theme colour) */
+  --photo:#ffffff;
+
+  /* surfaces: cool grey page, white cards, one step darker for tinted bands */
+  --surface:#f3f4f6; --raised:#ffffff; --tint:#e9ecef; --field:#ffffff;
+  /* text */
+  --ink:#111417; --muted:#5f666e; --on-ink:#ffffff;
+  /* the dark panel (dark band, footer). Stays dark in both themes. */
+  --panel:#111417; --on-panel:#ffffff; --on-panel-muted:#b6bcc4; --panel-line:rgba(255,255,255,.16);
+  /* lines: fields and dashed "pending" outlines use --line, dividers use --hair */
+  --line:#878e97; --hair:#e2e5e9; --danger:#b3261e;
+  /* glass: the floating nav and the phone dock */
+  --glass:rgba(255,255,255,.84); --glass-dock:rgba(243,244,246,.9);
+
+  /* shadows: cards have a shadow and no border. Two levels only. */
+  --shadow-sm:0 1px 2px rgba(17,20,23,.06),0 6px 16px -6px rgba(17,20,23,.10);
+  --shadow:0 1px 2px rgba(17,20,23,.05),0 20px 44px -20px rgba(17,20,23,.18);
+
+  /* type */
+  --display:Urbanist,Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* shape */
+  --r-pill:999px; --r-field:14px; --r-tile:20px; --r-card:28px; --r-form:32px; --r-band:40px;
+
+  /* layout */
+  --wrap:1184px; --gutter:32px; --nav:84px; --sec:96px;
+
+  /* motion: CSS stand-ins for springs. kit.js uses real springs when Motion is loaded. */
+  --out:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.22,1,.36,1); --bounce:cubic-bezier(.3,1.2,.5,1);
+
+  color-scheme:light;
+}
+
+[data-theme="dark"]{
+  /* ---- BRAND in dark: the light tint becomes the working colour, with dark text on it ---- */
+  --brand:#34d399;
+  --brand-deep:#6ee7b7;
+  --on-brand:#022c22;
+  /* ---- end BRAND ---- */
+
+  --surface:#0d1012; --raised:#181c20; --tint:#20252b; --field:#101316;
+  --ink:#f1f3f5; --muted:#a3aab2; --on-ink:#0d1012;
+  --panel:#181c20; --on-panel:#f1f3f5; --on-panel-muted:#a3aab2; --panel-line:rgba(255,255,255,.1);
+  --line:#6f7780; --hair:#272c32; --danger:#ff8f85;
+  --glass:rgba(24,28,32,.8); --glass-dock:rgba(13,16,18,.88);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 16px -6px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+@supports (transition-timing-function:linear(0,1)){
+  :root{
+    --spring:linear(0, 0.1061, 0.3018, 0.4922, 0.6466, 0.7613, 0.8422, 0.8975, 0.9342, 0.9582, 0.9737, 0.9836, 0.9898, 0.9937, 0.9961, 0.9976, 0.9985, 0.9991, 1, 1);
+    --bounce:linear(0, 0.1504, 0.421, 0.6644, 0.8358, 0.9381, 0.9898, 1.0106, 1.0152, 1.0129, 1.0088, 1.0051, 1.0025, 1.0009, 1.0002, 1, 1);
+  }
+}
+
+@media (max-width:640px){
+  :root{ --gutter:16px; --sec:48px; }
+}

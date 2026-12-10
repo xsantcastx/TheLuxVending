@@ -9,8 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --no-watch --no-progress --browsers=ChromeHeadless --code-coverage",
-    "deploy": "firebase deploy",
-    "serve:ssr:vending-landing": "node dist/vending-landing/server/server.mjs"
+    "deploy": "vercel --prod"
   },
   "prettier": {
     "printWidth": 100,
@@ -34,7 +33,7 @@
     "@angular/platform-server": "^20.3.0",
     "@angular/router": "^20.3.0",
     "@angular/ssr": "^20.3.1",
-    "express": "^5.1.0",
+    "nodemailer": "^6.10.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -44,9 +43,9 @@
     "@angular/cli": "^20.3.1",
     "@angular/compiler-cli": "^20.3.0",
     "@tailwindcss/postcss": "^4.1.13",
-    "@types/express": "^5.0.1",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^20.17.19",
+    "@types/nodemailer": "^6.4.24",
     "autoprefixer": "^10.4.21",
     "jasmine-core": "~5.9.0",
     "karma": "~6.4.0",

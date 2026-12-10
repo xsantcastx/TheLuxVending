@@ -1,0 +1,182 @@
+/* House style: base and components. Version 1.1.0. Load tokens.css first.
+   Rules this file follows: colours only from tokens, cards get a shadow and no border,
+   every control is at least 44px tall, only transform / opacity / clip-path / filter move. */
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,figure,blockquote,ul,ol{margin:0}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-0.03em;text-wrap:balance}
+a{color:var(--brand)}a:hover{color:var(--brand-deep)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pre [data-enter] > *,.pre .nav{opacity:0}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.stack{display:flex;flex-direction:column;gap:32px}
+.sec{padding:var(--sec) 0;scroll-margin-top:calc(var(--nav) - 24px)}
+.sec-tint{background:var(--tint);margin:0 16px;border-radius:var(--r-band)}
+.sec-ink{background:var(--panel);color:var(--on-panel);margin:0 16px;border-radius:var(--r-band)}
+.sec-ink p{color:var(--on-panel-muted)}
+.sec-ink .ico{stroke:var(--accent)}
+.sec-ink a:focus-visible{outline-color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px 64px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+
+/* ---------- type ---------- */
+.h-hero{font-size:clamp(42px,4.6vw,66px);line-height:1.04;letter-spacing:-0.035em}
+.h-sec{font-size:44px;line-height:48px}
+.h-card{font:500 28px/32px var(--display);letter-spacing:-0.02em}
+.h-item{font:600 20px/28px var(--display);letter-spacing:-0.01em}
+.lead{font-size:18px;line-height:28px;color:var(--muted);max-width:34em}
+.label{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.01em}
+.caption{font-size:13px;line-height:18px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:var(--r-pill);border:1px solid transparent;font:600 16px/24px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s,scale .5s var(--bounce)}
+.btn-brand{background:var(--brand);color:var(--on-brand)}
+.btn-brand:hover{background:var(--brand-deep);color:var(--on-brand)}
+.btn-line{color:var(--ink);background:var(--raised);box-shadow:var(--shadow-sm)}
+.btn-line:hover{color:var(--brand-deep);box-shadow:var(--shadow)}
+.btn-sm{min-height:48px;padding:0 24px;font-size:14px}
+.btn[aria-busy="true"]{opacity:.6;cursor:progress}
+html:not(.has-motion) .btn:active,html:not(.has-motion) .theme:active,html:not(.has-motion) [data-press]:active{scale:.95}
+
+/* ---------- small pieces ---------- */
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-pill);background:var(--raised);box-shadow:var(--shadow-sm);font-size:14px;line-height:20px;font-weight:600}
+.pill .ico{width:16px;height:16px;stroke-width:2}
+/* a fact nobody has confirmed yet: shown, dashed, never invented */
+.tbc{display:inline-flex;align-items:center;padding:2px 10px;border:1px dashed var(--line);border-radius:var(--r-pill);color:var(--muted);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;font-weight:600}
+.chips li{padding:10px 20px;border-radius:var(--r-pill);background:var(--raised);box-shadow:var(--shadow-sm)}
+.chips li.on{background:var(--brand);color:var(--on-brand)}
+.chips li.wait{background:transparent;box-shadow:none;border:1px dashed var(--line);color:var(--muted)}
+
+/* ---------- floating nav ---------- */
+.nav{position:fixed;top:12px;left:16px;right:16px;z-index:30;height:60px;max-width:var(--wrap);margin:0 auto;border-radius:var(--r-pill);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:16px;padding:0 6px 0 12px}
+.mark{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.mark svg,.mark img{width:36px;height:36px;flex:none}
+.mark b{font:600 24px/1 var(--display);letter-spacing:.01em;color:var(--ink)}
+.mark span{font-size:15px;font-weight:500;color:var(--muted)}
+.nav nav{position:relative;isolation:isolate;display:flex;align-items:center;gap:2px}
+.nav nav a{color:var(--ink);text-decoration:none}
+.nav nav a:not(.btn){padding:10px 14px;border-radius:var(--r-pill);font-size:15px;line-height:24px;font-weight:500;transition:background-color .2s}
+.nav nav a:not(.btn):hover{background:var(--surface)}
+.has-motion .nav nav a:not(.btn):hover{background:none}
+.nav nav a.btn{margin-left:8px;white-space:nowrap}
+.nav nav a.btn,.nav nav a.btn:hover{color:var(--on-brand)}
+.nav-ind{position:absolute;inset:0;z-index:-1;background:var(--tint);opacity:0;clip-path:inset(0 100% 0 0 round 999px);pointer-events:none}
+
+/* ---------- light / dark switch ---------- */
+.theme{position:relative;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--muted);cursor:pointer;transition:color .2s,scale .5s var(--bounce)}
+.theme:hover{color:var(--ink)}
+.theme svg{position:absolute;left:11px;top:11px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s var(--out),rotate .6s var(--spring),scale .5s var(--bounce)}
+.theme .moon,[data-theme="dark"] .theme .sun{opacity:0;rotate:-90deg;scale:.4}
+[data-theme="dark"] .theme .moon{opacity:1;rotate:0deg;scale:1}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.theming *:not(.sun):not(.moon){transition:none!important}
+
+/* ---------- cards ---------- */
+.card{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--r-card);background:var(--raised);box-shadow:var(--shadow-sm);color:var(--ink);text-decoration:none}
+a.card{transition:box-shadow .3s var(--out),translate .6s var(--spring)}
+a.card:hover{box-shadow:var(--shadow);color:var(--ink);translate:0 -4px}
+.has-motion a.card:hover{translate:none}
+.card-media{padding:10px 10px 22px;gap:8px}
+.card-media > :not(.shot){padding:0 12px}
+.shot{aspect-ratio:4/3;margin-bottom:8px;border-radius:var(--r-tile);background:var(--tint) center/cover no-repeat}
+.go{font-size:14px;line-height:20px;font-weight:600;color:var(--brand)}
+a.card:hover .go{color:var(--brand-deep)}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 24px;padding:24px 32px;border-radius:24px;background:var(--raised);box-shadow:var(--shadow-sm)}
+.bar > div{display:flex;align-items:center;gap:12px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 48px}
+.cols > div{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--hair)}
+.sec-ink .cols > div{border-top-color:var(--panel-line)}
+
+/* ---------- numbered steps ---------- */
+.steps{display:flex;flex-direction:column;gap:28px;list-style:none;padding:0}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 20px}
+.steps .n{grid-row:span 2;width:48px;height:48px;border-radius:var(--r-pill);background:var(--raised);box-shadow:var(--shadow-sm);color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 18px/1 var(--display)}
+.steps li.on .n{background:var(--brand);color:var(--on-brand)}
+.steps h3{align-self:center}
+.steps p{color:var(--muted);grid-column:2}
+
+/* ---------- forms ---------- */
+.form{position:relative;display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:var(--r-form);background:var(--raised);box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field-lab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:14px;line-height:20px;font-weight:600}
+.field-opt{font-weight:500;color:var(--muted)}
+.field-err{font-style:normal;font-size:13px;color:var(--danger);visibility:hidden;opacity:0;translate:0 3px;transition:opacity .2s var(--out),translate .5s var(--bounce)}
+.bad .field-err{visibility:visible;opacity:1;translate:none}
+.f{width:100%;min-height:52px;padding:13px 16px;border:1px solid var(--line);border-radius:var(--r-field);background:var(--field);font:400 16px/24px var(--sans);color:var(--ink);transition:border-color .15s}
+.f:hover{border-color:var(--ink)}
+.bad .f{border-color:var(--danger)}
+.alert{margin:0;padding:12px 16px;border-radius:var(--r-field);border:1px solid var(--danger);color:var(--danger);font-size:14px;line-height:20px;font-weight:500}
+.alert[hidden]{display:none}
+
+/* segmented picker: radio inputs in a grid. kit.js adds the sliding dark pill. */
+.opts{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface);font:600 14px/20px var(--sans);color:var(--ink);white-space:nowrap;transition:background-color .2s}
+.opts label:hover span{background:var(--tint)}
+.opts input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+/* without kit.js the chosen option still shows */
+html:not(.kit) .opts input:checked + span{background:var(--ink);color:var(--on-ink)}
+.opts-ind{position:absolute;inset:0;display:grid;grid-template-columns:inherit;gap:8px;background:var(--ink);pointer-events:none;opacity:0;clip-path:inset(0 100% 100% 0 round 999px);transition:clip-path .6s var(--spring),opacity .2s var(--out)}
+.opts-ind.on{opacity:1}
+.has-motion .opts-ind{transition:none}
+.opts-ind span{background:none;color:var(--on-ink)}
+
+/* tick that draws itself: add .on to the parent */
+.tick{width:28px;height:28px;flex:none;border-radius:var(--r-pill);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background-color .2s,border-color .2s}
+.tick svg{width:16px;height:16px;fill:none;stroke:var(--on-brand);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s var(--out) .1s}
+.on > .tick,.tick.on{background:var(--brand);border-color:var(--brand)}
+.on > .tick svg,.tick.on svg{stroke-dashoffset:0}
+
+/* ---------- footer ---------- */
+.foot{background:var(--panel);color:var(--on-panel);margin:16px;border-radius:var(--r-band)}
+.foot .wrap{padding-top:64px;padding-bottom:32px;display:flex;flex-direction:column;gap:32px}
+.foot .cols-row{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between}
+.foot .col{display:flex;flex-direction:column;gap:8px}
+.foot p{color:var(--on-panel-muted)}
+.foot a{color:var(--on-panel)}
+.foot a:focus-visible{outline-color:var(--accent)}
+.foot .mark b{color:var(--on-panel)}
+.foot .legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:24px;border-top:1px solid var(--panel-line);font-size:13px;line-height:18px;color:var(--on-panel-muted)}
+
+/* ---------- phone dock: the main action, fixed at the bottom on small screens ---------- */
+.dock{display:none}
+
+/* ---------- scroll reveal without JavaScript ---------- */
+@supports (animation-timeline:view()){
+  html:not(.has-motion) [data-reveal],html:not(.has-motion) [data-reveal-group] > *{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes rise{from{opacity:0;translate:0 28px}}
+}
+
+@media (max-width:959px){
+  .nav nav a:not(.btn){display:none}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--glass-dock);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .dock .btn{flex:1;min-height:48px;padding:0 16px;font-size:14px}
+  body:has(.dock){padding-bottom:72px}
+}
+@media (max-width:640px){
+  .h-sec{font-size:34px;line-height:38px}
+  .h-hero{font-size:40px}
+  .mark span{display:none}
+  .nav nav a.btn{display:none}
+  .form{padding:20px}
+  .bar{padding:20px}
+  .opts span{padding:0 8px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}

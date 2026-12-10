@@ -1,6 +1,5 @@
-import { Component, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, ElementRef, afterRenderEffect, computed, signal, viewChild } from '@angular/core';
+import { MotionAnimation, motion, springs } from '../../motion';
 
 type MachineType = 'atm' | 'claw' | 'vending';
 type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 'restaurant' | '';
@@ -8,189 +7,113 @@ type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 
 @Component({
   selector: 'app-earnings-calculator',
   standalone: true,
-  imports: [CommonModule, FormsModule],
   template: `
-    <section id="earn" class="section">
-      <div class="container-lg">
-        <div class="text-center mb-8">
-          <h2 class="h2 mb-4">Earnings <span class="accent">Calculator</span></h2>
-          <p class="text-soft">See how much you could earn each month</p>
+    <section id="earn" class="sec sec-tint">
+      <div class="wrap stack">
+        <div class="sec-head" data-reveal>
+          <h2 class="h-sec">Earnings calculator</h2>
+          <p class="lead">See roughly what a machine could earn you each month.</p>
         </div>
 
-        <!-- Earnings Examples -->
-        <div class="grid grid-md-3 gap-6 mb-12">
-          <div class="box text-center">
-            <div class="font-semibold mb-2">Busy Gas Station – ATM</div>
-            <div class="text-sm text-soft mb-4">~250 transactions/mo × $3.50 surcharge × 25% share</div>
-          </div>
-          <div class="box text-center">
-            <div class="font-semibold mb-2">Mall Corridor – Claw</div>
-            <div class="text-sm text-soft mb-4">~1,200 plays/mo × $2.00 price × 25% of net</div>
-          </div>
-          <div class="box text-center">
-            <div class="font-semibold mb-2">Gym – Vending</div>
-            <div class="text-sm text-soft mb-4">~$1,500 sales/mo × 45% margin × 25% share</div>
-          </div>
-        </div>
-
-        <p class="text-xs text-soft text-center mb-8">
-          Examples are illustrative; actual results vary by foot traffic, business type and pricing.
-        </p>
-
-        <div class="calculator">
-          <div class="grid grid-md-2 gap-8">
-            <!-- Input Side -->
-            <div>
-              <h3 class="h3 mb-6">Calculate Your Potential</h3>
-
-              <!-- Machine Type -->
-              <div class="mb-6">
-                <label class="block font-semibold mb-3">Machine Type</label>
-                <div class="grid gap-3">
-                  <label class="radio-card" [class.selected]="selectedMachine() === 'atm'">
-                    <input
-                      type="radio"
-                      name="machineType"
-                      [ngModel]="selectedMachine()"
-                      (ngModelChange)="selectedMachine.set('atm')"
-                      class="sr-only">
-                    <div class="flex justify-between items-center">
-                      <div>
-                        <div class="font-semibold">ATM Machine (25% share)</div>
-                        <div class="small text-muted">High-traffic locations</div>
-                      </div>
-                      <div class="accent font-bold">$3.50 surcharge</div>
-                    </div>
-                  </label>
-
-                  <label class="radio-card" [class.selected]="selectedMachine() === 'claw'">
-                    <input
-                      type="radio"
-                      name="machineType"
-                      [ngModel]="selectedMachine()"
-                      (ngModelChange)="selectedMachine.set('claw')"
-                      class="sr-only">
-                    <div class="flex justify-between items-center">
-                      <div>
-                        <div class="font-semibold">Claw Machine (25% of net)</div>
-                        <div class="small text-muted">Entertainment focused</div>
-                      </div>
-                      <div class="accent font-bold">$2.00 / play</div>
-                    </div>
-                  </label>
-
-                  <label class="radio-card" [class.selected]="selectedMachine() === 'vending'">
-                    <input
-                      type="radio"
-                      name="machineType"
-                      [ngModel]="selectedMachine()"
-                      (ngModelChange)="selectedMachine.set('vending')"
-                      class="sr-only">
-                    <div class="flex justify-between items-center">
-                      <div>
-                        <div class="font-semibold">Vending Machine (25% of profit)</div>
-                        <div class="small text-muted">Snacks & beverages</div>
-                      </div>
-                      <div class="accent font-bold">~45% margin</div>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Business Type -->
-              <div class="mb-6">
-                <label class="block font-semibold mb-3">Business Type</label>
-                <select
-                  class="select w-full"
-                  [ngModel]="selectedLocation()"
-                  (ngModelChange)="selectedLocation.set($event)">
-                  <option value="">Choose your business type...</option>
-                  <option value="gym">Gym/Fitness Center</option>
-                  <option value="retail">Retail Stores</option>
-                  <option value="hotel">Hotel/Motel</option>
-                  <option value="convenience">Convenience Store</option>
-                  <option value="laundromat">Laundromat</option>
-                  <option value="restaurant">Restaurant/Bar</option>
-                </select>
-              </div>
-
-              <!-- Daily Customers -->
-              <div class="mb-6">
-                <label class="block font-semibold mb-3">Daily Customer Count</label>
-                <input
-                  type="number"
-                  min="10"
-                  max="2000"
-                  class="input w-full"
-                  placeholder="Approximate daily foot traffic"
-                  [ngModel]="dailyCustomers()"
-                  (ngModelChange)="dailyCustomers.set($event)">
-                <p class="form-note mt-2">Higher foot traffic = higher earnings potential</p>
+        <div class="calc">
+          <form class="form" data-reveal (submit)="$event.preventDefault()" aria-label="Earnings calculator">
+            <div class="field">
+              <p class="field-lab" id="l-machine">Machine</p>
+              <div class="opts three" role="radiogroup" aria-labelledby="l-machine">
+                @for (m of machineOpts; track m.value) {
+                  <label><input type="radio" name="calcMachine" [value]="m.value" [checked]="selectedMachine() === m.value" (change)="selectedMachine.set(m.value)"><span>{{ m.label }}</span></label>
+                }
               </div>
             </div>
-
-            <!-- Results Side -->
-            <div class="calculator__results">
-              <h3 class="h3 mb-6">Your Monthly Earnings</h3>
-
-              @if (!selectedMachine() || !selectedLocation() || dailyCustomers() < 10) {
-                <div class="text-center py-12">
-                  <div class="text-6xl mb-4">📊</div>
-                  <p class="text-muted">Complete the form to see your earnings potential</p>
-                </div>
-              } @else {
-                <div class="space-y-6">
-                  <!-- Progress -->
-                  <div>
-                    <div class="w-full bg-neutral-800 rounded-full h-2">
-                      <div class="accent-bg h-2 rounded-full" [style.width.%]="revenuePercentage()"></div>
-                    </div>
-                  </div>
-
-                  <!-- Your Share -->
-                  <div>
-                    <div class="flex justify-between items-center mb-2">
-                      <span class="text-muted">
-                        Your Share ({{ yourSharePercentage() }}%)
-                        <span class="small text-soft"> — {{ shareBasisLabel() }}</span>
-                      </span>
-                      <span class="h2">{{ formatCurrency(yourShare()) }}</span>
-                    </div>
-                    <p class="small text-muted">{{ breakdownLine() }}</p>
-                  </div>
-
-                  <!-- Annual Projection -->
-                  <div class="border-t pt-4">
-                    <div class="flex justify-between items-center">
-                      <span class="text-muted">Annual Earnings</span>
-                      <span class="h2 accent">{{ formatCurrency(annualEarnings()) }}</span>
-                    </div>
-                  </div>
-
-                  <!-- Performance Indicator -->
-                  <div class="box">
-                    <div class="text-center">
-                      <div class="h3 accent mb-2">{{ performanceRating() }}</div>
-                      <div class="small text-muted">Performance Rating</div>
-                      <p class="mt-3 small">{{ performanceMessage() }}</p>
-                    </div>
-                  </div>
-
-                  <!-- CTA -->
-                  <div class="text-center">
-                    <a href="#contact" class="btn btn--accent w-full">Check eligibility</a>
-                    <p class="form-note mt-3">* Transparent formulas based on industry-style assumptions.</p>
-                  </div>
-                </div>
-              }
+            <div class="field">
+              <p class="field-lab" id="l-loc">Business type</p>
+              <div class="opts wide" role="radiogroup" aria-labelledby="l-loc">
+                @for (l of locationOpts; track l.value) {
+                  <label><input type="radio" name="calcLocation" [value]="l.value" [checked]="selectedLocation() === l.value" (change)="selectedLocation.set(l.value)"><span>{{ l.label }}</span></label>
+                }
+              </div>
             </div>
+            <div class="field">
+              <label class="field-lab" for="i-traffic">Customers a day</label>
+              <input class="f" id="i-traffic" type="number" min="10" max="2000" inputmode="numeric" placeholder="For example 300"
+                     [value]="dailyCustomers() || ''" (input)="setCustomers($event)">
+              <p class="caption">More foot traffic means more earnings.</p>
+            </div>
+          </form>
+
+          <div class="result" data-reveal>
+            <p class="label muted">Your monthly share</p>
+            @if (!selectedMachine() || !selectedLocation() || dailyCustomers() < 10) {
+              <p class="big muted">$–</p>
+              <p class="muted">Pick a machine and business type, and add at least 10 customers a day.</p>
+            } @else {
+              <div class="stack" style="gap:20px" #filled>
+              <p class="big" #share aria-hidden="true"></p>
+              <p class="sr-only" aria-live="polite">{{ formatCurrency(yourShare()) }} a month</p>
+              <div class="meter" aria-hidden="true"><i #meter style="transform:scaleX(0)"></i></div>
+              <p class="caption">{{ yourSharePercentage() }}% {{ shareBasisLabel() }} · {{ breakdownLine() }}</p>
+              <div class="row-line"><span class="muted">A year</span><b class="h-card">{{ formatCurrency(annualEarnings()) }}</b></div>
+              <div class="row-line" style="flex-direction:column;align-items:flex-start;gap:4px">
+                <span class="pill">{{ performanceRating() }}</span>
+                <p class="muted">{{ performanceMessage() }}</p>
+              </div>
+              <a class="btn btn-brand" href="#contact">Check eligibility</a>
+              </div>
+            }
           </div>
         </div>
+
+        <div class="examples" data-reveal-group>
+          <div class="card"><h3 class="h-item">Busy gas station · ATM</h3><p class="muted">About 250 transactions a month × $3.50 surcharge × 25% share</p></div>
+          <div class="card"><h3 class="h-item">Mall corridor · Claw</h3><p class="muted">About 1,200 plays a month × $2.00 × 25% of net</p></div>
+          <div class="card"><h3 class="h-item">Gym · Vending</h3><p class="muted">About $1,500 sales a month × 45% margin × 25% share</p></div>
+        </div>
+        <p class="caption">Examples and results are estimates. Real earnings depend on foot traffic, type of business and pricing.</p>
       </div>
     </section>
   `
 })
 export class EarningsCalculatorComponent {
+  private shareEl = viewChild<ElementRef<HTMLElement>>('share');
+  private meterEl = viewChild<ElementRef<HTMLElement>>('meter');
+  private filledEl = viewChild<ElementRef<HTMLElement>>('filled');
+  private shown = 0;
+  private lastFilled?: HTMLElement;
+  private countAnim?: MotionAnimation;
+
+  constructor() {
+    afterRenderEffect(() => {
+      const share = this.shareEl()?.nativeElement;
+      const bar = this.meterEl()?.nativeElement;
+      const filled = this.filledEl()?.nativeElement;
+      const target = this.yourShare();
+      const pct = this.revenuePercentage() / 100;
+      if (!share || !bar || !filled) { this.shown = 0; this.lastFilled = undefined; return; }
+
+      const M = motion();
+      this.countAnim?.stop();
+      if (!M) {
+        this.shown = target;
+        share.textContent = this.formatCurrency(target);
+        bar.style.transform = `scaleX(${pct})`;
+        this.lastFilled = filled;
+        return;
+      }
+
+      const fresh = filled !== this.lastFilled;
+      if (fresh) {
+        this.lastFilled = filled;
+        M.animate(Array.from(filled.children), { opacity: [0, 1], y: [8, 0] }, { ...springs.enter, delay: M.stagger(0.04) });
+      }
+      share.textContent = this.formatCurrency(Math.round(this.shown));
+      this.countAnim = M.animate(this.shown, target, {
+        ...springs.settle,
+        onUpdate: (v: number) => { this.shown = v; share.textContent = this.formatCurrency(Math.round(v)); }
+      });
+      M.animate(bar, { scaleX: fresh ? [0, pct] : pct }, springs.settle);
+    });
+  }
+
   // -----------------------
   // Assumptions / Tunables
   // -----------------------
@@ -220,6 +143,19 @@ export class EarningsCalculatorComponent {
   // -----------------------
   // Inputs (Signals)
   // -----------------------
+  readonly machineOpts: { value: MachineType; label: string }[] = [
+    { value: 'atm', label: 'ATM' }, { value: 'claw', label: 'Claw' }, { value: 'vending', label: 'Vending' }
+  ];
+  readonly locationOpts: { value: Exclude<LocationType, ''>; label: string }[] = [
+    { value: 'gym', label: 'Gym' }, { value: 'retail', label: 'Retail' }, { value: 'hotel', label: 'Hotel' },
+    { value: 'convenience', label: 'Convenience' }, { value: 'laundromat', label: 'Laundromat' }, { value: 'restaurant', label: 'Restaurant' }
+  ];
+
+  setCustomers(e: Event) {
+    const n = Number((e.target as HTMLInputElement).value);
+    this.dailyCustomers.set(Number.isFinite(n) ? Math.min(Math.max(n, 0), 2000) : 0);
+  }
+
   selectedMachine = signal<MachineType | ''>('');
   selectedLocation = signal<LocationType>('');
   dailyCustomers = signal<number>(0);
@@ -313,10 +249,10 @@ export class EarningsCalculatorComponent {
   performanceMessage = computed(() => {
     const rating = this.performanceRating();
     const messages = {
-      'Excellent': 'Outstanding location and traffic! This setup has high earning potential.',
-      'Good': 'Solid earning potential. Consider adding additional machines.',
-      'Average': 'Moderate earnings expected. Location traffic may be limiting factor.',
-      'Poor': 'Low earnings potential. Consider higher traffic location or different machine type.'
+      'Excellent': 'Strong location and traffic. This setup can earn well.',
+      'Good': 'Solid earnings. A second machine may be worth it.',
+      'Average': 'Moderate earnings expected. Foot traffic may be the limit.',
+      'Poor': 'Low earnings expected. A busier spot or another machine may do better.'
     } as const;
     return messages[rating as keyof typeof messages];
   });
@@ -339,7 +275,7 @@ export class EarningsCalculatorComponent {
 
     if (m === 'atm') {
       const tx = Math.round(customers * loc.atmConv * d);
-      return `${tx} ATM transactions/mo × $${this.ATM_SURCHARGE.toFixed(2)} surcharge × ${this.SHARE_PCT}% share`;
+      return `${tx} transactions/mo × $${this.ATM_SURCHARGE.toFixed(2)} surcharge × ${this.SHARE_PCT}% share`;
     }
     if (m === 'claw') {
       const plays = Math.round(customers * loc.clawPlayRate * d);

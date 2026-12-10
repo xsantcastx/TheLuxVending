@@ -1,0 +1,5 @@
+.omc
+.angular
+dist
+node_modules
+coverage
