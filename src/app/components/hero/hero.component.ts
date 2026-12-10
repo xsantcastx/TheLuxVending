@@ -33,14 +33,16 @@ function load(src: string, integrity?: string): Promise<void> {
     <section class="stage" id="stage">
       <div class="pin">
         <div class="tags">
-          <span class="tag" data-at="-1.35,1.57,0.26" data-d="-90,-70" data-w="0.65,1.4">Screen</span>
-          <span class="tag" data-at="-1.22,1.36,0.29" data-d="100,-30" data-w="0.7,1.4">Card reader</span>
-          <span class="tag" data-at="-1.35,0.34,0.12" data-d="-110,40" data-w="0.75,1.4">Cash vault</span>
-          <span class="tag" data-at="0.05,1.45,0.02" data-d="110,-60" data-w="1.65,2.4">Claw</span>
-          <span class="tag" data-at="0.1,1.02,0.15" data-d="120,40" data-w="1.7,2.4">Prizes</span>
-          <span class="tag" data-at="-0.14,0.42,0.32" data-d="-100,40" data-w="1.7,2.4">Prize door</span>
-          <span class="tag" data-at="1.35,1.45,0.1" data-d="-120,-50" data-w="2.65,3.4">Snacks</span>
-          <span class="tag" data-at="1.35,0.6,0.1" data-d="-120,40" data-w="2.7,3.4">Cold drinks</span>
+          <span class="tag" data-at="-5.35,1.57,-0.49" data-d="-90,-70" data-w="0.65,1.4">Screen</span>
+          <span class="tag" data-at="-5.22,1.36,-0.46" data-d="100,-30" data-w="0.7,1.4">Card reader</span>
+          <span class="tag" data-at="-5.35,0.34,-0.63" data-d="-110,40" data-w="0.75,1.4">Cash vault</span>
+          <span class="tag" data-at="-2.2,1.45,-0.73" data-d="110,-60" data-w="1.65,2.4">Claw</span>
+          <span class="tag" data-at="-2.15,1.02,-0.6" data-d="120,40" data-w="1.7,2.4">Prizes</span>
+          <span class="tag" data-at="-2.39,0.42,-0.43" data-d="-100,40" data-w="1.7,2.4">Prize door</span>
+          <span class="tag" data-at="0.45,1.45,-0.65" data-d="-120,-50" data-w="2.65,3.4">Snacks</span>
+          <span class="tag" data-at="0.45,0.6,-0.65" data-d="-120,40" data-w="2.7,3.4">Cold drinks</span>
+          <span class="tag" data-at="4.965,0.62,0.7" data-d="110,50" data-w="3.65,4.4">Coin slot</span>
+          <span class="tag" data-at="3.29,0.55,0.1" data-d="-110,40" data-w="3.7,4.4">Ball return</span>
         </div>
       </div>
       <div class="flow">
@@ -51,7 +53,7 @@ function load(src: string, integrity?: string): Promise<void> {
               {{ area().serviceArea }}
             </span>
             <h1 class="h-hero">Own a business? Turn a corner into steady income.</h1>
-            <p class="lead">We install and service ATMs, claw machines and vending machines. No upfront cost, no maintenance. You collect your share every month.</p>
+            <p class="lead">We install and service ATMs, claw machines, vending machines and pool tables. No upfront cost, no maintenance. You collect your share every month.</p>
             <div class="cta">
               <a class="btn btn-brand" href="#contact">Check eligibility</a>
               <a class="btn btn-line" href="#earn">See earnings examples</a>
@@ -83,11 +85,19 @@ function load(src: string, integrity?: string): Promise<void> {
             <p class="label">Usually $300–600 a month</p>
           </div></div>
         </div>
+        <div class="panel" data-title="Pool">
+          <div class="wrap"><div class="copy">
+            <span class="label step">Pool table · 7 ft, coin-operated</span>
+            <h2 class="h-sec">A pub-style table for bars and clubs.</h2>
+            <p class="lead">Dark wood, green cloth and chrome corners, with a coin slot and a secure cash box. The ball return keeps the cue ball after the last ball is potted, so each new game needs a new coin.</p>
+            <p class="label">Ask us what it could earn in your space</p>
+          </div></div>
+        </div>
         <div class="panel" data-title="Your corner">
           <div class="wrap"><div class="copy">
             <span class="label step">Your corner</span>
             <h2 class="h-sec">All it takes is a little floor space.</h2>
-            <p class="lead">At least 2 × 3 ft and a standard power outlet. We install it free, keep it running, and you collect your share every month.</p>
+            <p class="lead">A machine needs at least 2 × 3 ft and a standard power outlet. A pool table needs room to play around it; we will check your space with you. We install it free, keep it running, and you collect your share every month.</p>
             <div class="cta">
               <a class="btn btn-brand" href="#contact">Check eligibility</a>
               <a class="btn btn-line" href="#offer">Compare machines</a>
@@ -131,11 +141,12 @@ export class HeroComponent {
           railLabel: 'Machines',
           // one resting view per chapter: [turn, tilt, distance, look-at x, y, z]
           camera: [
-            [18, 14, 9.6, 0, 1.0, 0],
-            [-22, 12, 5.4, -1.35, 1.0, 0.1],
-            [10, 22, 5.4, 0, 1.2, 0],
-            [-12, 14, 4.8, 1.25, 1.0, 0.2],
-            [16, 40, 9.0, 0, 0.6, 0.2]
+            [12, 26, 23, 0.7, 0.9, 0],
+            [-16, 14, 5.6, -4.65, 1.0, -0.2],
+            [14, 15, 5.6, -1.75, 1.0, -0.2],
+            [-14, 15, 5.6, 1.15, 1.0, -0.2],
+            [12, 32, 6.4, 4.35, 0.8, 0],
+            [6, 40, 24, 0.7, 0.4, 0]
           ],
           model: window.luxMachines
         });

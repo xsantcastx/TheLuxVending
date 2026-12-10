@@ -1,7 +1,7 @@
 import { Component, ElementRef, afterRenderEffect, computed, signal, viewChild } from '@angular/core';
 import { MotionAnimation, motion, springs } from '../../motion';
 
-type MachineType = 'atm' | 'claw' | 'vending';
+type MachineType = 'atm' | 'claw' | 'vending' | 'pool';
 type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 'restaurant' | '';
 
 @Component({
@@ -19,7 +19,7 @@ type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 
           <form class="form" data-reveal (submit)="$event.preventDefault()" aria-label="Earnings calculator">
             <div class="field">
               <p class="field-lab" id="l-machine">Machine</p>
-              <div class="opts three" role="radiogroup" aria-labelledby="l-machine">
+              <div class="opts four" role="radiogroup" aria-labelledby="l-machine">
                 @for (m of machineOpts; track m.value) {
                   <label><input type="radio" name="calcMachine" [value]="m.value" [checked]="selectedMachine() === m.value" (change)="selectedMachine.set(m.value)"><span>{{ m.label }}</span></label>
                 }
@@ -124,6 +124,7 @@ export class EarningsCalculatorComponent {
   private readonly PRIZE_PAYOUT = 0.35;       // % of claw gross paid out as prizes (typical range 25–40%)
   private readonly VEND_AVG_TICKET = 2.50;    // USD avg sale for vending
   private readonly VEND_MARGIN = 0.45;        // % gross margin on vending sales (typical 35–55%)
+  private readonly POOL_PRICE = 2.00;         // USD per game (assumed, to confirm with the client)
   private readonly SHARE_PCT = 25;            // Merchant profit share
 
   // Location behavior profiles (rates are per customer per day)
@@ -131,20 +132,21 @@ export class EarningsCalculatorComponent {
     atmConv: number;          // % of customers who do an ATM transaction
     clawPlayRate: number;     // plays per customer (can be < 1)
     vendBuyRate: number;      // % of customers who buy from vending
+    poolGameRate: number;     // pool games per customer (assumed)
   }> = {
-    gym:         { atmConv: 0.020, clawPlayRate: 0.10, vendBuyRate: 0.12 },
-  retail:      { atmConv: 0.030, clawPlayRate: 0.08, vendBuyRate: 0.14 },
-    hotel:       { atmConv: 0.040, clawPlayRate: 0.12, vendBuyRate: 0.18 },
-    convenience: { atmConv: 0.050, clawPlayRate: 0.10, vendBuyRate: 0.22 },
-    laundromat:  { atmConv: 0.060, clawPlayRate: 0.06, vendBuyRate: 0.25 },
-    restaurant:  { atmConv: 0.030, clawPlayRate: 0.15, vendBuyRate: 0.14 }
+    gym:         { atmConv: 0.020, clawPlayRate: 0.10, vendBuyRate: 0.12, poolGameRate: 0.02 },
+  retail:      { atmConv: 0.030, clawPlayRate: 0.08, vendBuyRate: 0.14, poolGameRate: 0.01 },
+    hotel:       { atmConv: 0.040, clawPlayRate: 0.12, vendBuyRate: 0.18, poolGameRate: 0.05 },
+    convenience: { atmConv: 0.050, clawPlayRate: 0.10, vendBuyRate: 0.22, poolGameRate: 0.01 },
+    laundromat:  { atmConv: 0.060, clawPlayRate: 0.06, vendBuyRate: 0.25, poolGameRate: 0.04 },
+    restaurant:  { atmConv: 0.030, clawPlayRate: 0.15, vendBuyRate: 0.14, poolGameRate: 0.08 }
   };
 
   // -----------------------
   // Inputs (Signals)
   // -----------------------
   readonly machineOpts: { value: MachineType; label: string }[] = [
-    { value: 'atm', label: 'ATM' }, { value: 'claw', label: 'Claw' }, { value: 'vending', label: 'Vending' }
+    { value: 'atm', label: 'ATM' }, { value: 'claw', label: 'Claw' }, { value: 'vending', label: 'Vending' }, { value: 'pool', label: 'Pool' }
   ];
   readonly locationOpts: { value: Exclude<LocationType, ''>; label: string }[] = [
     { value: 'gym', label: 'Gym' }, { value: 'retail', label: 'Retail' }, { value: 'hotel', label: 'Hotel' },
@@ -195,12 +197,19 @@ export class EarningsCalculatorComponent {
     return Math.max(grossProfit, 0);                    // share is applied later
   });
 
+  private monthlyPoolRevenue = computed(() => {
+    const loc = this.location();
+    if (!loc) return 0;
+    return this.dailyCustomers() * loc.poolGameRate * this.DAYS_PER_MONTH * this.POOL_PRICE;
+  });
+
   // What is the share applied to?
   private shareBasis = computed<'revenue' | 'net' | 'profit' | ''>(() => {
     switch (this.selectedMachine()) {
       case 'atm': return 'revenue';  // 25% of surcharge revenue
       case 'claw': return 'net';     // 25% of net after prizes
       case 'vending': return 'profit'; // 25% of gross profit
+      case 'pool': return 'revenue';   // 25% of coin revenue
       default: return '';
     }
   });
@@ -217,6 +226,7 @@ export class EarningsCalculatorComponent {
     if (m === 'atm')      return Math.round(this.monthlyATMRevenue() * pct);
     if (m === 'claw')     return Math.round(this.monthlyClawNet() * pct);
     if (m === 'vending')  return Math.round(this.monthlyVendingProfit() * pct);
+    if (m === 'pool')     return Math.round(this.monthlyPoolRevenue() * pct);
     return 0;
   });
 
@@ -228,6 +238,7 @@ export class EarningsCalculatorComponent {
       case 'atm': return 600;      // optimistic monthly merchant share cap for ATM
       case 'claw': return 800;     // optimistic monthly merchant share cap for Claw
       case 'vending': return 700;  // optimistic monthly merchant share cap for Vending
+      case 'pool': return 500;     // optimistic monthly merchant share cap for Pool
       default: return 800;
     }
   });
@@ -260,7 +271,7 @@ export class EarningsCalculatorComponent {
   // UI helpers
   shareBasisLabel = computed(() => {
     const b = this.shareBasis();
-    if (b === 'revenue') return 'of surcharge revenue';
+    if (b === 'revenue') return this.selectedMachine() === 'pool' ? 'of coin revenue' : 'of surcharge revenue';
     if (b === 'net') return 'of net after prizes';
     if (b === 'profit') return 'of vending gross profit';
     return '';
@@ -280,6 +291,10 @@ export class EarningsCalculatorComponent {
     if (m === 'claw') {
       const plays = Math.round(customers * loc.clawPlayRate * d);
       return `${plays} plays/mo × $${this.CLAW_PRICE.toFixed(2)} − ${Math.round(this.PRIZE_PAYOUT*100)}% prizes → ${this.SHARE_PCT}% share`;
+    }
+    if (m === 'pool') {
+      const games = Math.round(customers * loc.poolGameRate * d);
+      return `${games} games/mo × $${this.POOL_PRICE.toFixed(2)} × ${this.SHARE_PCT}% share`;
     }
     // vending
     const buys = Math.round(customers * loc.vendBuyRate * d);

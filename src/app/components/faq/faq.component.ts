@@ -37,6 +37,7 @@ export class FaqComponent {
   faqs = [
     { q: 'What does it cost to get started?', a: 'Nothing upfront. We provide and install everything.' },
     { q: 'How much can I earn each month?', a: 'Usually $150–600 per machine, depending on foot traffic.' },
+    { q: 'How much room does a pool table need?', a: 'About 16 × 13 ft for the 7 ft table with standard 57-inch cues, so players can take every shot. We check your space with you before we install.' },
     { q: 'Do I need to look after the machines?', a: 'No. We handle all restocking, repairs and maintenance.' }
   ];
 }

@@ -2,10 +2,10 @@
 
 Landing pages for TheLuxVending: ATM, claw and vending machine placement.
 
-- `/` lets visitors pick an area; `/stamford` and `/miami` are the area pages.
-- Areas and their contact details live in `src/app/locations.ts`. A detail left out shows as "to confirm". Add an area there and a route in `src/app/app.routes.ts`.
+- One page at `/` for Florida. The old `/stamford` and `/miami` addresses redirect to it (`vercel.json`).
+- The area and its contact details live in `src/app/locations.ts`. A detail left out shows as "to confirm".
 - Leads are emailed with the area in the subject.
-- The top of each area page is the kit's 3D stage: one chapter per machine. Stage files: `src/styles/stage.css`, `public/kit/stage.js` (unchanged from the kit); the model: `public/kit/models/lux-machines.js`. three.js r128 loads from a CDN after the page starts; without it the copy still reads.
+- The top of the page is the kit's 3D stage: one chapter per machine. Stage files: `src/styles/stage.css`, `public/kit/stage.js` (unchanged from the kit); the model: `public/kit/models/lux-machines.js`. three.js r128 loads from a CDN after the page starts; without it the copy still reads.
 
 - Angular 20, standalone components, prerendered to static HTML (`outputMode: "static"`).
 - UI follows the house style kit, version 1.1.0. Brand colour: emerald `#047857` (dark theme `#34d399`).

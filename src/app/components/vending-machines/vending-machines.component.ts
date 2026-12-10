@@ -14,7 +14,7 @@ interface Machine {
         <div class="split" style="align-items:center">
           <div class="sec-head" data-reveal>
             <h2 class="h-sec">Machine options</h2>
-            <p class="lead">Three machines that earn well in the right spot. We help you pick.</p>
+            <p class="lead">Four machines that earn well in the right spot. We help you pick.</p>
           </div>
           <figure class="hero-media" data-reveal>
             <video #video autoplay muted playsinline controls preload="metadata" aria-label="Our claw machine in use">
@@ -112,6 +112,13 @@ export class VendingMachinesComponent {
       places: ['Retail stores', 'Gyms', 'Schools'],
       points: ['40+ product choices', 'Takes cards and phones', 'Climate controlled', 'Automatic stock alerts'],
       range: '$300–600'
+    },
+    {
+      name: 'Pool table', img: 'assets/pool.png', alt: '7 ft coin-operated pool table with green cloth',
+      blurb: 'A 7 ft pub-style table, coin-operated.',
+      places: ['Bars and pubs', 'Clubs', 'Game rooms'],
+      points: ['Coin slot and secure cash box', 'Ball return keeps the cue ball', 'Cues, balls and chalk included', 'Full maintenance included'],
+      range: 'Ask us'
     }
   ];
 }

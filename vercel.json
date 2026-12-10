@@ -5,6 +5,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/vending-landing/browser",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/stamford", "destination": "/", "permanent": true },
+    { "source": "/miami", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!api/|assets/|kit/).*)", "destination": "/index.html" }
   ],

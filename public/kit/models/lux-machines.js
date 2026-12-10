@@ -1,19 +1,26 @@
-/* TheLuxVending model for the house-style 3D stage (kit 1.1.0): the three machines on one base.
-   Built in code from the product photos. Signs use the brand green instead of the makers' logos.
+/* TheLuxVending model for the house-style 3D stage (kit 1.1.0): four little shops side by side,
+   each showing one of the items where it would earn: an ATM in a corner store, a claw machine in a
+   diner, a vending machine in a gym, a pool table in a bar. Built in code; shop names are generic.
 
-   Units: about 1 unit = 1 metre. Left to right: ATM (x = -1.35), claw machine (x = 0),
-   vending machine (x = 1.35). All face +z.
+   Units: about 1 unit = 1 metre. The shops run along x on one long plinth, open toward +z:
+   corner store (x -6.1 to -3.2), diner (-3.2 to -0.3), gym (-0.3 to 2.6), bar (2.6 to 6.1).
+   ATM at x = -5.35, claw machine at x = -2.25, vending machine at x = 0.45 (all z = -0.75),
+   pool table at x = 4.35, z = 0.1.
 
    What this model does, by chapter:
      0  all three machines, closed                       (camera only)
      1  ATM: the cash-vault door swings open             (a part turns on a hinge)
      2  claw machine: the glass hood lifts away          (a shell lifts, fades)
      3  vending machine: the glass door swings open      (a part turns on a hinge)
-     4  your corner: each footprint lights up in green   (mark)
+     4  pool table: the balls and cue arrive             (things arrive one after another)
+     5  your corner: a green outline marks the floor each item needs   (mark)
    Everything is set from f alone, so scrolling back plays it in reverse. */
 window.luxMachines = function(k){
   var T3 = k.T3, m = k.mat, box = k.box, cyl = k.cyl, ball = k.ball, ss = k.ss;
-  k.base(2.35, m.stone);
+  var ROW = -0.75, AX = -5.35, CX = -2.25, VX = 0.45, PX = 4.35, PZ0 = 0.1;
+  /* one long plinth for the four shops */
+  box(k.root, 12.5, 0.3, 3.0, m.stone, 0, -0.15, 0, 0.05).userData.keep = true;
+  box(k.root, 12.8, 0.14, 3.3, m.stoneDark, 0, -0.37, 0, 0.05).userData.keep = true;
 
   var black = k.S({color: k.C('#1c1f22'), roughness: 0.42, metalness: 0.25});
   var gloss = k.S({color: k.C('#111315'), roughness: 0.18, metalness: 0.35});
@@ -32,7 +39,7 @@ window.luxMachines = function(k){
   var FONT = 'Urbanist, Figtree, Arial, sans-serif';
 
   /* ================= ATM ================= */
-  var atm = k.group(k.root, -1.35, 0, 0);
+  var atm = k.group(k.root, AX, 0, ROW);
   /* pedestal: a hollow safe. Back, sides and top stay; the front is the vault door. */
   var PW = 0.44, PH = 0.95, PD = 0.42, PZ = -0.04, T = 0.025;
   box(atm, PW, PH, T, grey, 0, PH / 2, PZ - PD / 2 + T / 2, 0.006);
@@ -79,7 +86,7 @@ window.luxMachines = function(k){
   box(atm, 0.26, 0.012, 0.012, m.rubber, 0, 1.07, FZ + 0.031, 0);
 
   /* ================= Claw machine ================= */
-  var claw = k.group(k.root, 0, 0, 0);
+  var claw = k.group(k.root, CX, 0, ROW);
   var W = 0.62, D = 0.62, BH = 0.95, GH = 0.8, RH = 0.1, TOP = BH + GH + RH;
   box(claw, W, BH, D, black, 0, BH / 2, 0, 0.02);
   [-1, 1].forEach(function(s){ box(claw, 0.02, BH, 0.02, brandGlow, s * (W / 2 - 0.004), BH / 2, D / 2 - 0.004, 0); });
@@ -139,7 +146,7 @@ window.luxMachines = function(k){
   var fadeHood = k.fader(hood);
 
   /* ================= Vending machine ================= */
-  var vend = k.group(k.root, 1.35, 0, 0);
+  var vend = k.group(k.root, VX, 0, ROW);
   var VW = 0.72, VD = 0.66, VH = 1.72, VT = 0.04;
   /* body: back, sides, top and the kick plate */
   box(vend, VW, VH, VT, black, 0, VH / 2, -VD / 2 + VT / 2, 0.01);
@@ -194,28 +201,205 @@ window.luxMachines = function(k){
   }, true, -DW + 0.05, 1.1, 0.026);
   box(door, 0.022, 0.42, 0.03, m.chrome, -DW + 0.03, 0.75, 0.01, 0.008);
 
+  /* ================= Pool table: 7 ft coin-op, 84 x 47 x 32 in, dark wood, green cloth ================= */
+  var L = 2.13, WD = 1.19, TH = 0.81;
+  var pool = k.group(k.root, PX, 0, PZ0);
+  var wood = k.S({color: k.C('#4a3426'), roughness: 0.55});
+  var woodDark = k.S({color: k.C('#36261c'), roughness: 0.5});
+  var cloth = k.S({color: k.C('#2f6b45'), roughness: 1});
+  box(pool, L - 0.1, 0.3, WD - 0.1, wood, 0, 0.58, 0, 0.02);                          /* cabinet */
+  box(pool, L - 0.24, 0.02, WD - 0.24, cloth, 0, TH - 0.045, 0, 0);                   /* playing surface */
+  [-1, 1].forEach(function(s){
+    box(pool, L, 0.08, 0.12, woodDark, 0, TH - 0.04, s * (WD / 2 - 0.06), 0.02);      /* long rails */
+    box(pool, 0.12, 0.08, WD - 0.24, woodDark, s * (L / 2 - 0.06), TH - 0.04, 0, 0.02); /* short rails */
+    box(pool, L - 0.4, 0.035, 0.03, cloth, 0, TH - 0.02, s * (WD / 2 - 0.135), 0.008); /* cushions */
+    box(pool, 0.03, 0.035, WD - 0.4, cloth, s * (L / 2 - 0.135), TH - 0.02, 0, 0.008);
+  });
+  [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function(c){
+    cyl(pool, 0.075, 0.075, 0.085, m.chrome, c[0] * (L / 2 - 0.06), TH - 0.04, c[1] * (WD / 2 - 0.06), 28);   /* chrome corners */
+    cyl(pool, 0.05, 0.05, 0.01, m.rubber, c[0] * (L / 2 - 0.13), TH - 0.03, c[1] * (WD / 2 - 0.13), 24);       /* pockets */
+    box(pool, 0.17, 0.42, 0.17, wood, c[0] * (L / 2 - 0.24), 0.24, c[1] * (WD / 2 - 0.2), 0.02);               /* legs */
+    cyl(pool, 0.055, 0.06, 0.03, m.chrome, c[0] * (L / 2 - 0.24), 0.015, c[1] * (WD / 2 - 0.2), 24);           /* chrome feet */
+  });
+  [-1, 1].forEach(function(s){ cyl(pool, 0.05, 0.05, 0.01, m.rubber, 0, TH - 0.03, s * (WD / 2 - 0.11), 24); });
+  box(pool, 0.24, 0.09, 0.04, m.chrome, L / 2 - 0.45, 0.62, WD / 2 - 0.03, 0.01);        /* coin mechanism */
+  box(pool, 0.04, 0.012, 0.012, m.rubber, L / 2 - 0.5, 0.64, WD / 2 - 0.008, 0);
+  box(pool, 0.02, 0.12, 0.3, gloss, -L / 2 + 0.04, 0.55, 0, 0.01);                       /* ball return */
+  cyl(pool, 0.015, 0.015, 0.01, m.chrome, L / 2 - 0.2, 0.5, WD / 2 - 0.045, 16).rotation.x = Math.PI / 2;  /* cash box lock */
+  /* the rack: 15 balls in a triangle, the cue ball and a cue. They arrive in chapter 4. */
+  var BR = 0.0286, top = TH - 0.035 + BR;
+  var cols = ['#e8c34a', '#3d5fb0', '#c8473f', '#6b4c9a', '#e0823c', '#3f8a5c', '#7a2e2e', '#1a1a1a'];
+  var rack = [], n = 0;
+  for (var row = 0; row < 5; row++) {
+    for (var j = 0; j <= row; j++) {
+      var bg = k.group(pool, 0.45 + row * BR * 1.75, top, (j - row / 2) * BR * 2.02);
+      var c = n === 4 ? '#1a1a1a' : cols[n % 7];
+      ball(bg, BR, k.S({color: k.C(c), roughness: 0.2}), 0, 0, 0);
+      rack.push(bg); n++;
+    }
+  }
+  var cueBall = k.group(pool, -0.5, top, 0);
+  ball(cueBall, BR, m.ceramic, 0, 0, 0);
+  rack.push(cueBall);
+  var cue = k.group(pool, -0.15, TH + 0.02, 0.32);
+  var stick = cyl(cue, 0.006, 0.014, 1.45, wood, 0, 0, 0, 16);
+  stick.rotation.z = Math.PI / 2; cue.rotation.y = 0.12;
+  rack.push(cue);
+
+  /* ================= The shops ================= */
+  function shop(x0, x1, floorDraw, wallHex, title, signBg, signInk, signX){
+    var w = x1 - x0, cx = (x0 + x1) / 2;
+    var fl = box(k.root, w - 0.04, 0.02, 2.7, k.S({map: k.tex(256, 256, floorDraw, w / 0.9, 3), roughness: 0.8}), cx, -0.005, 0, 0);
+    fl.castShadow = false;
+    var wall = box(k.root, w, 2.3, 0.08, k.S({color: k.C(wallHex), roughness: 0.9}), cx, 1.15, -1.34, 0.01);
+    wall.castShadow = false;
+    sign(k.root, 1.3, 0.28, 520, 112, function(c, cw, ch){
+      c.fillStyle = signBg; c.fillRect(0, 0, cw, ch);
+      c.fillStyle = signInk; c.font = '700 60px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(title, cw / 2, ch / 2 + 3);
+    }, false, signX, 2.0, -1.295);
+  }
+  function tiles(a, b, n){ return function(c, w, h){ var q = w / n; for (var i = 0; i < n; i++) { for (var j = 0; j < n; j++) { c.fillStyle = (i + j) % 2 ? a : b; c.fillRect(i * q, j * q, q, q); } } }; }
+  shop(-6.1, -3.2, function(c, w, h){ c.fillStyle = '#e6e6e1'; c.fillRect(0, 0, w, h); c.strokeStyle = '#cfcfc8'; c.lineWidth = 4; c.strokeRect(0, 0, w, h); },
+       '#dfe6e8', 'CORNER STORE', '#047857', '#ffffff', -4.2);
+  shop(-3.2, -0.3, tiles('#2b2f2e', '#f2efe8', 4), '#efe5d2', 'DINER', '#b23a32', '#fff6e8', -1.1);
+  shop(-0.3, 2.6, function(c, w, h){ c.fillStyle = '#3a3f3d'; c.fillRect(0, 0, w, h); for (var i = 0; i < 900; i++) { c.fillStyle = k.rnd() > 0.5 ? '#454b48' : '#323634'; c.fillRect(k.rnd() * w, k.rnd() * h, 3, 3); } },
+       '#c9cecb', 'GYM', '#1c1f22', '#34d399', 1.75);
+  shop(2.6, 6.1, function(c, w, h){ for (var i = 0; i < 4; i++) { c.fillStyle = ['#7a5238', '#6c4831', '#83593d', '#714b33'][i]; c.fillRect(0, i * h / 4, w, h / 4); } c.fillStyle = 'rgba(0,0,0,.25)'; for (var j = 1; j < 4; j++) { c.fillRect(0, j * h / 4 - 1, w, 2); } },
+       '#5a302b', 'BAR & BILLIARDS', '#1c1f22', '#f2c46d', 3.35);
+  /* low dividers between the shops, and at both ends */
+  var divMat = k.S({color: k.C('#f3f3f0'), roughness: 0.6});
+  [-6.1, -3.2, -0.3, 2.6, 6.1].forEach(function(x){ var d = box(k.root, 0.08, 2.3, 1.3, divMat, x, 1.15, -0.69, 0.01); d.castShadow = false; d.userData.keep = true; });
+
+  /* corner store: a shelf of goods and a counter with a till */
+  var store = k.group(k.root, -4.2, 0, -1.05);
+  box(store, 1.0, 1.55, 0.06, divMat, 0, 0.78, -0.17, 0.01);
+  var goods = ['#e0823c', '#3d5fb0', '#c8473f', '#e8c34a', '#3f8a5c', '#f3f3f0'];
+  [0.12, 0.5, 0.88, 1.26].forEach(function(y, r){
+    box(store, 1.0, 0.03, 0.36, divMat, 0, y, 0, 0.005);
+    for (var q = 0; q < 6; q++) { box(store, 0.13, 0.2 + ((q + r) % 3) * 0.04, 0.22, k.S({color: k.C(goods[(q + r * 2) % 6]), roughness: 0.6}), -0.41 + q * 0.165, y + 0.13, 0.02, 0.01); }
+  });
+  var counter = k.group(k.root, -4.05, 0, 0.55);
+  box(counter, 1.0, 0.92, 0.5, k.S({color: k.C('#2f6b56'), roughness: 0.6}), 0, 0.46, 0, 0.02);
+  box(counter, 1.06, 0.04, 0.56, m.marble, 0, 0.94, 0, 0.01);
+  box(counter, 0.3, 0.16, 0.26, black, 0.25, 1.04, 0, 0.02);
+
+  /* diner: a booth with a table */
+  var vinyl = k.S({color: k.C('#b23a32'), roughness: 0.5});
+  var booth = k.group(k.root, -1.15, 0, -0.35);
+  box(booth, 0.8, 0.04, 0.62, m.marble, 0, 0.74, 0, 0.01);
+  cyl(booth, 0.03, 0.03, 0.72, m.chrome, 0, 0.36, 0, 16);
+  cyl(booth, 0.2, 0.2, 0.02, m.chrome, 0, 0.01, 0, 24);
+  [-1, 1].forEach(function(s){
+    box(booth, 0.8, 0.12, 0.42, vinyl, 0, 0.42, s * 0.55, 0.04);
+    box(booth, 0.8, 0.36, 0.38, m.dark, 0, 0.18, s * 0.55, 0.02);
+    box(booth, 0.8, 0.55, 0.1, vinyl, 0, 0.75, s * 0.78, 0.04);
+  });
+  ball(booth, 0.06, m.ceramic, 0.15, 0.8, 0.1);
+  cyl(booth, 0.035, 0.03, 0.14, k.S({color: k.C('#c8473f'), roughness: 0.4}), -0.2, 0.83, -0.05, 16);
+
+  /* gym: a mirror, a dumbbell rack and a bench */
+  var gym = k.group(k.root, 1.75, 0, -1.0);
+  box(gym, 1.1, 1.2, 0.02, m.chrome, 0, 1.25, -0.29, 0.005).castShadow = false;
+  box(gym, 1.0, 0.06, 0.32, black, 0, 0.5, 0, 0.01);
+  box(gym, 1.0, 0.06, 0.32, black, 0, 0.22, 0, 0.01);
+  [-0.47, 0.47].forEach(function(x){ box(gym, 0.05, 0.56, 0.3, black, x, 0.28, 0, 0.01); });
+  [0.56, 0.28].forEach(function(y, r){
+    for (var q = 0; q < 4; q++) {
+      var db = k.group(gym, -0.33 + q * 0.22, y, 0);
+      var bar = cyl(db, 0.012, 0.012, 0.22, m.chrome, 0, 0, 0, 12); bar.rotation.x = Math.PI / 2;
+      [-1, 1].forEach(function(s){ var hd = cyl(db, 0.05 - r * 0.005 + q * 0.004, 0.05 - r * 0.005 + q * 0.004, 0.06, m.rubber, 0, 0, s * 0.09, 6); hd.rotation.x = Math.PI / 2; });
+    }
+  });
+  var bench = k.group(k.root, 1.65, 0, 0.35);
+  box(bench, 0.3, 0.08, 1.0, m.rubber, 0, 0.45, 0, 0.03);
+  [-0.38, 0.38].forEach(function(z){ box(bench, 0.26, 0.41, 0.06, m.metal, 0, 0.2, z, 0.01); });
+
+  /* bar: a back bar with bottles, and a lamp over the table */
+  var bar = k.group(k.root, 4.35, 0, -1.1);
+  box(bar, 2.2, 0.95, 0.4, wood, 0, 0.475, 0, 0.02);
+  box(bar, 2.26, 0.04, 0.44, m.marble, 0, 0.97, 0, 0.01);
+  var bottleCols = ['#3f7a4e', '#8a5a2b', '#c9d6d2', '#6b2f2b', '#d9b35a'];
+  [1.4, 1.75].forEach(function(y, r){
+    box(bar, 2.0, 0.03, 0.2, woodDark, 0, y, -0.1, 0.005);
+    for (var q = 0; q < 12; q++) {
+      var bm = k.S({color: k.C(bottleCols[(q + r) % 5]), roughness: 0.15, metalness: 0.1});
+      cyl(bar, 0.035, 0.035, 0.18, bm, -0.9 + q * 0.165, y + 0.105, -0.1, 12);
+      cyl(bar, 0.012, 0.02, 0.06, bm, -0.9 + q * 0.165, y + 0.22, -0.1, 10);
+    }
+  });
+  var lamp = k.group(k.root, PX, 0, PZ0);
+  [-0.35, 0.35].forEach(function(x){ cyl(lamp, 0.004, 0.004, 0.45, m.dark, x, 2.08, 0, 6); });
+  box(lamp, 1.1, 0.1, 0.26, k.S({color: k.C('#2f6b45'), roughness: 0.5}), 0, 1.82, 0, 0.03);
+  box(lamp, 1.0, 0.01, 0.2, glow('#fff2d6'), 0, 1.765, 0, 0).castShadow = false;
+
   /* ================= Your corner: the footprints ================= */
   var markMat = k.S({color: k.C('#047857'), roughness: 0.8, transparent: true, opacity: 0, depthWrite: false});
-  var marks = [[-1.35, 0.82, 0.76, 0.03], [0, 0.86, 1.0, 0.06], [1.35, 0.96, 0.92, 0.02]].map(function(f){
-    var mk = k.put(k.root, new T3.PlaneGeometry(f[1], f[2]), markMat, f[0], 0.004, f[3]);
-    mk.rotation.x = -Math.PI / 2; mk.castShadow = false; mk.visible = false;
+  var marks = [[AX, 0.82, 0.76, ROW + 0.03], [CX, 0.86, 1.0, ROW + 0.06], [VX, 0.96, 0.92, ROW + 0.02], [PX, L + 0.16, WD + 0.16, PZ0]].map(function(f){
+    /* an outline of the floor the item needs, not a filled patch */
+    var mk = k.group(k.root, f[0], 0.012, f[3]), t = 0.035, w = f[1] + 0.12, d = f[2] + 0.12;
+    [[w, t, 0, d / 2], [w, t, 0, -d / 2], [t, d, w / 2, 0], [t, d, -w / 2, 0]].forEach(function(e){
+      var edge = k.put(mk, new T3.PlaneGeometry(e[0], e[1]), markMat, e[2], 0, e[3]);
+      edge.rotation.x = -Math.PI / 2; edge.castShadow = false;
+    });
+    mk.visible = false;
     return mk;
   });
 
+  /* ================= One shop at a time ================= */
+  /* Everything on the plinth belongs to the shop it stands in, except the plinth, the dividers and the
+     outlines. In chapters 1 to 4 the other shops fade away, so each item is seen in its own shop. */
+  var SHOPX = [-3.2, -0.3, 2.6];
+  var shopParts = [[], [], [], []], shopMats = [[], [], [], []], shopMeshes = [[], [], [], []];
+  var ops = [1, 1, 1, 1];
+  var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function underHood(o){ for (var a = o; a; a = a.parent) { if (a === hood) { return true; } } return false; }
+  k.root.children.forEach(function(ch){
+    if (ch.userData.keep || marks.indexOf(ch) >= 0) { return; }
+    var x = ch.position.x, i = x < SHOPX[0] ? 0 : x < SHOPX[1] ? 1 : x < SHOPX[2] ? 2 : 3;
+    shopParts[i].push(ch);
+    ch.userData.py = ch.position.y;
+    var seen = {};
+    ch.traverse(function(o){
+      if (!o.isMesh || underHood(o)) { return; }
+      o.userData.cast = o.castShadow;
+      shopMeshes[i].push(o);
+      o.material = [].concat(o.material).map(function(mt){
+        if (!seen[mt.uuid]) { var c = mt.clone(); c.userData = {o: mt.transparent ? mt.opacity : 1, t: mt.transparent}; seen[mt.uuid] = c; shopMats[i].push(c); }
+        return seen[mt.uuid];
+      });
+      if (o.material.length === 1) { o.material = o.material[0]; }
+    });
+  });
+  /* a shop that is leaving sinks into the plinth as it fades; the next one rises out of it */
+  function shopOpacity(i, op){
+    var j, mats = shopMats[i], parts = shopParts[i], meshes = shopMeshes[i], drop = calm ? 0 : (1 - op) * (1 - op) * 0.9, cast = op > 0.6;
+    for (j = 0; j < mats.length; j++) { mats[j].opacity = op * mats[j].userData.o; mats[j].transparent = op < 0.999 || mats[j].userData.t; }
+    for (j = 0; j < parts.length; j++) { parts[j].visible = op > 0.01; parts[j].position.y = parts[j].userData.py - drop; }
+    for (j = 0; j < meshes.length; j++) { meshes[j].castShadow = cast && meshes[j].userData.cast; }
+  }
+
   return {
-    height: 2.15,
+    height: 2.4,
+    /* narrow screens: frame all four shops in the overview, one shop in its chapter */
+    fit: function(f){ var close = ss(0.2, 0.8, f) * (1 - ss(4.2, 4.8, f)); return {w: 12.8 - 9.2 * close, h: 2.6}; },
     update: function(f){
       /* chapter 1: the vault door swings open, and closes again on the way to chapter 2 */
       vault.rotation.y = -1.85 * ss(0.3, 0.95, f) * (1 - ss(1.4, 1.9, f));
       /* chapter 2: the hood lifts up and back, thinning as it goes; it returns on the way to chapter 3 */
       var up = ss(1.3, 1.95, f) * (1 - ss(2.4, 2.9, f));
       hood.position.set(0, up * 1.4, -up * 1.1);
-      fadeHood(1 - ss(0.45, 0.9, up));
+      /* the other shops fade away while a shop has its chapter */
+      var iso = ss(0.3, 0.8, f) * (1 - ss(4.2, 4.7, f));
+      for (var si = 0; si < 4; si++) { ops[si] = 1 - iso * ss(0.12, 0.62, Math.abs(f - (si + 1))); shopOpacity(si, ops[si]); }
+      fadeHood((1 - ss(0.45, 0.9, up)) * ops[1]);
       /* chapter 3: the glass door swings open; it closes on the way to chapter 4 */
       door.rotation.y = 1.75 * ss(2.3, 2.95, f) * (1 - ss(3.4, 3.9, f));
-      /* chapter 4: each footprint fills with green */
-      var mk = ss(3.4, 3.95, f);
-      markMat.opacity = 0.8 * mk;
+      /* chapter 4: the balls drop onto the table one after another, then the cue */
+      rack.forEach(function(g, i){ k.arrive(g, ss(3.35 + i * 0.025, 3.75 + i * 0.025, f)); });
+      /* chapter 5: an outline marks the floor each item needs */
+      var mk = ss(4.4, 4.95, f);
+      markMat.opacity = 0.95 * mk;
       marks.forEach(function(x){ x.visible = mk > 0.01; });
     }
   };

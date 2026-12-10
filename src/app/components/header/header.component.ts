@@ -7,7 +7,7 @@ import { Area } from '../../locations';
   template: `
     <header class="nav">
       <div class="wrap">
-        <a class="mark" href="/" aria-label="TheLuxVending, choose your area">
+        <a class="mark" href="#top" aria-label="TheLuxVending home">
           <i class="logo" aria-hidden="true"></i>
           <b>TheLuxVending</b><span>{{ area() ? area()!.city : 'Machine placement' }}</span>
         </a>

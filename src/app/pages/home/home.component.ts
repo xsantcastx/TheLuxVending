@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { HeaderComponent } from '../../components/header/header.component';
 import { HeroComponent } from '../../components/hero/hero.component';
@@ -8,7 +8,7 @@ import { EarningsCalculatorComponent } from '../../components/earnings-calculato
 import { ContactComponent } from '../../components/contact/contact.component';
 import { FaqComponent } from '../../components/faq/faq.component';
 import { FooterComponent } from '../../components/footer/footer.component';
-import { AREAS } from '../../locations';
+import { AREA } from '../../locations';
 
 @Component({
   selector: 'app-home',
@@ -37,21 +37,14 @@ import { AREAS } from '../../locations';
   `
 })
 export class HomeComponent {
-  /** From the route's data: which area this page is for. */
-  area = input<string>('stamford');
-  loc = computed(() => AREAS[this.area()] ?? AREAS['stamford']);
-
-  private title = inject(Title);
-  private meta = inject(Meta);
+  loc = () => AREA;
 
   constructor() {
-    effect(() => {
-      const a = this.loc();
-      this.title.setTitle(`TheLuxVending ${a.city} | Put your floor space to work`);
-      this.meta.updateTag({
-        name: 'description',
-        content: `We install and service ATMs, claw machines and vending machines in ${a.city} and nearby. You provide the space and collect your share each month.`
-      });
+    const a = AREA;
+    inject(Title).setTitle(`TheLuxVending ${a.city} | Put your floor space to work`);
+    inject(Meta).updateTag({
+      name: 'description',
+      content: `We install and service ATMs, claw machines, vending machines and pool tables in ${a.serviceArea}. You provide the space and collect your share each month.`
     });
   }
 }

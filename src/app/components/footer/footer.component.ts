@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { AREA_LIST, Area } from '../../locations';
+import { Area } from '../../locations';
 
 @Component({
   selector: 'app-footer',
@@ -9,8 +9,8 @@ import { AREA_LIST, Area } from '../../locations';
       <div class="wrap">
         <div class="cols-row">
           <div class="col" style="max-width:24em">
-            <a class="mark" href="/"><i class="logo" aria-hidden="true"></i><b>TheLuxVending</b></a>
-            <p>ATM, claw and vending machine placement{{ area() ? ' in ' + area()!.serviceArea.charAt(0).toLowerCase() + area()!.serviceArea.slice(1) : '' }}. We handle everything; you collect your share.</p>
+            <a class="mark" href="#top"><i class="logo" aria-hidden="true"></i><b>TheLuxVending</b></a>
+            <p>ATM, claw machine, vending machine and pool table placement{{ area() ? ' in ' + area()!.serviceArea : '' }}. We handle everything; you collect your share.</p>
           </div>
           @if (area(); as a) {
             <div class="col">
@@ -20,8 +20,11 @@ import { AREA_LIST, Area } from '../../locations';
             </div>
           }
           <div class="col">
-            <span class="label">Areas</span>
-            @for (x of areas; track x.slug) { <a [href]="'/' + x.slug">{{ x.city }}, {{ x.region }}</a> }
+            <span class="label">Site</span>
+            <a href="#how">How it works</a>
+            <a href="#offer">Machines</a>
+            <a href="#earn">Earnings</a>
+            <a href="#faq">FAQ</a>
           </div>
         </div>
 
@@ -46,6 +49,5 @@ import { AREA_LIST, Area } from '../../locations';
 })
 export class FooterComponent {
   area = input<Area | null>(null);
-  areas = AREA_LIST;
   year = new Date().getFullYear();
 }
