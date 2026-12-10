@@ -52,6 +52,9 @@ type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 
               <p class="sr-only" aria-live="polite">{{ formatCurrency(yourShare()) }} a month</p>
               <div class="meter" aria-hidden="true"><i #meter style="transform:scaleX(0)"></i></div>
               <p class="caption">{{ yourSharePercentage() }}% {{ shareBasisLabel() }} · {{ breakdownLine() }}</p>
+              @if (clawPlaceCheck()) {
+                <p class="caption">Florida allows claw machines only in certain places, such as restaurants, stores, hotels and arcades. We will check whether yours qualifies.</p>
+              }
               <div class="row-line"><span class="muted">A year</span><b class="h-card">{{ formatCurrency(annualEarnings()) }}</b></div>
               <div class="row-line" style="flex-direction:column;align-items:flex-start;gap:4px">
                 <span class="pill">{{ performanceRating() }}</span>
@@ -65,7 +68,7 @@ type LocationType = 'gym' | 'retail' | 'hotel' | 'convenience' | 'laundromat' | 
 
         <div class="examples" data-reveal-group>
           <div class="card"><h3 class="h-item">Busy gas station · ATM</h3><p class="muted">About 250 transactions a month × $3.50 surcharge × 25% share</p></div>
-          <div class="card"><h3 class="h-item">Mall corridor · Claw</h3><p class="muted">About 1,200 plays a month × $2.00 × 25% of net</p></div>
+          <div class="card"><h3 class="h-item">Busy restaurant · Claw</h3><p class="muted">About 1,200 plays a month × $2.00 × 25% of net</p></div>
           <div class="card"><h3 class="h-item">Gym · Vending</h3><p class="muted">About $1,500 sales a month × 45% margin × 25% share</p></div>
         </div>
         <p class="caption">Examples and results are estimates. Real earnings depend on foot traffic, type of business and pricing.</p>
@@ -152,6 +155,10 @@ export class EarningsCalculatorComponent {
     { value: 'gym', label: 'Gym' }, { value: 'retail', label: 'Retail' }, { value: 'hotel', label: 'Hotel' },
     { value: 'convenience', label: 'Convenience' }, { value: 'laundromat', label: 'Laundromat' }, { value: 'restaurant', label: 'Restaurant' }
   ];
+
+  // Florida s. 546.10(6)(b): claw machines only at retailers, food service or lodging, arcades,
+  // bowling centers, truck stops and some veterans' clubs. Gyms and laundromats may not qualify.
+  readonly clawPlaceCheck = computed(() => this.selectedMachine() === 'claw' && (this.selectedLocation() === 'gym' || this.selectedLocation() === 'laundromat'));
 
   setCustomers(e: Event) {
     const n = Number((e.target as HTMLInputElement).value);

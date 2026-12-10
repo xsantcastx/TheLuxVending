@@ -36,7 +36,7 @@ function load(src: string, integrity?: string): Promise<void> {
           <button class="tag" type="button" data-id="atm-screen" data-at="-5.35,1.57,-0.49" data-d="-90,-70" data-w="0.65,1.4" data-zoom="3.2" data-note="A withdrawal: the screen confirms it and the cash slides out below.">Screen</button>
           <span class="tag" data-at="-5.22,1.36,-0.46" data-d="100,-30" data-w="0.7,1.4">Card reader</span>
           <span class="tag" data-at="-5.35,0.34,-0.63" data-d="-110,40" data-w="0.75,1.4">Cash vault</span>
-          <button class="tag" type="button" data-id="claw" data-at="-2.2,1.45,-0.73" data-d="110,-60" data-w="1.65,2.4" data-zoom="4.2" data-view="10,24" data-note="One play: the claw drops into the prizes and grabs. The difficulty is adjustable.">Claw</button>
+          <button class="tag" type="button" data-id="claw" data-at="-2.2,1.45,-0.73" data-d="110,-60" data-w="1.65,2.4" data-zoom="4.2" data-view="10,24" data-note="One play: the claw drops into the prizes and grabs. The player steers it; skill decides the win.">Claw</button>
           <span class="tag" data-at="-2.15,1.02,-0.6" data-d="120,40" data-w="1.7,2.4">Prizes</span>
           <span class="tag" data-at="-2.39,0.42,-0.43" data-d="-100,40" data-w="1.7,2.4">Prize door</span>
           <span class="tag" data-at="0.45,1.45,-0.65" data-d="-120,-50" data-w="2.65,3.4">Snacks</span>
@@ -73,7 +73,7 @@ function load(src: string, integrity?: string): Promise<void> {
           <div class="wrap"><div class="copy">
             <span class="label step">Claw machine · $2 a play</span>
             <h2 class="h-sec">A game people come back to.</h2>
-            <p class="lead">A claw, plush prizes and LED lighting, with adjustable difficulty. We restock the prizes. Good for restaurants, arcades and malls.</p>
+            <p class="lead">A game of skill with plush prizes and LED lighting. We restock the prizes. Good for restaurants, stores, hotels and arcades.</p>
             <p class="label">Estimated $150–350 a month</p>
           </div></div>
         </div>

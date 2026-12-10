@@ -102,8 +102,8 @@ export class VendingMachinesComponent {
     {
       name: 'Claw machine', img: 'assets/2.png', alt: 'Claw machine with plush prizes',
       blurb: 'A game people come back to. $2 per play.',
-      places: ['Restaurants', 'Arcades', 'Malls'],
-      points: ['Plush prizes', 'LED lighting', 'Adjustable difficulty', 'Prize restocking'],
+      places: ['Restaurants', 'Stores', 'Hotels', 'Arcades'],
+      points: ['Plush prizes', 'LED lighting', 'Game of skill', 'Prize restocking'],
       range: '$150–350'
     },
     {

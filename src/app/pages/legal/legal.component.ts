@@ -49,7 +49,7 @@ import { AREA, BUSINESS } from '../../locations';
             <p>We keep an enquiry as long as we need it to answer you and, if we work together, for as long as our agreement runs and the law requires. Then we delete it.</p>
 
             <h2>Security</h2>
-            <p>The site uses an encrypted connection (HTTPS), and access to enquiries is limited to our team. No system is perfectly secure, but we take reasonable care to protect your information.</p>
+            <p>The site uses an encrypted connection (HTTPS), and access to enquiries is limited to our team. No system is perfectly secure, but we take reasonable measures to protect your information. If a breach ever affects your personal information, we will notify you as Florida law requires (section 501.171, Florida Statutes).</p>
 
             <h2>Your choices</h2>
             <p>You can ask us to show you, correct or delete the information we hold about you. Contact us using the details below.</p>
@@ -74,6 +74,9 @@ import { AREA, BUSINESS } from '../../locations';
 
             <h2>Eligibility</h2>
             <p>Not every location qualifies. We decide whether to place a machine after reviewing your location.</p>
+
+            <h2>Claw machines</h2>
+            <p>The claw machines we place are games of skill: the player controls the claw, and the result is not set by chance. Prizes are merchandise only, never cash, gift cards, alcohol or tobacco. Under Florida law (section 546.10, Florida Statutes), claw machines may only be placed in certain kinds of business, such as restaurants, stores, hotels and arcades, so we check each location first.</p>
 
             <h2>Pictures and 3D models</h2>
             <p>Pictures and 3D models on this site are illustrations. The machines we install may look different.</p>
