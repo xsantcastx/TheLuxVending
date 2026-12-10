@@ -91,6 +91,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
               </button>
               <span class="caption">Free consultation · No obligation · Reply within 24 hours</span>
             </div>
+            <p class="caption">By sending this form, you agree we may contact you about your enquiry by phone, text or email. See our <a href="/privacy">privacy policy</a>.</p>
           </div>
         </form>
       </div>

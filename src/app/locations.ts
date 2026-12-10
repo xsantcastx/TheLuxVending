@@ -13,3 +13,11 @@ export const AREA: Area = {
   city: 'Florida',
   serviceArea: 'Florida',
 };
+
+// The business behind the site, shown on the privacy and terms pages. Leave unconfirmed facts out.
+export interface Business {
+  legalName?: string;   // e.g. "TheLuxVending LLC"
+  address?: string;
+}
+
+export const BUSINESS: Business = {};

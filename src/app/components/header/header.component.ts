@@ -7,17 +7,17 @@ import { Area } from '../../locations';
   template: `
     <header class="nav">
       <div class="wrap">
-        <a class="mark" href="#top" aria-label="TheLuxVending home">
+        <a class="mark" href="/" aria-label="TheLuxVending home">
           <i class="logo" aria-hidden="true"></i>
           <b>TheLuxVending</b><span>{{ area() ? area()!.city : 'Machine placement' }}</span>
         </a>
         @if (area()) {
           <nav aria-label="Sections">
-            <a href="#how">How it works</a>
-            <a href="#offer">Machines</a>
-            <a href="#earn">Earnings</a>
-            <a href="#faq">FAQ</a>
-            <a class="btn btn-brand btn-sm" href="#contact">Check eligibility</a>
+            <a href="/#how">How it works</a>
+            <a href="/#offer">Machines</a>
+            <a href="/#earn">Earnings</a>
+            <a href="/#faq">FAQ</a>
+            <a class="btn btn-brand btn-sm" href="/#contact">Check eligibility</a>
           </nav>
         }
         <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
@@ -27,7 +27,7 @@ import { Area } from '../../locations';
       </div>
     </header>
     @if (area()) {
-      <div class="dock"><a class="btn btn-brand" href="#contact">Check eligibility</a></div>
+      <div class="dock"><a class="btn btn-brand" href="/#contact">Check eligibility</a></div>
     }
   `
 })

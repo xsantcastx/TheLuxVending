@@ -1,4 +1,4 @@
-/* House style: the 3D stage. Version 1.1.0. Load after tokens.css and kit.css.
+/* House style: the 3D stage. Version 1.2.0. Load after tokens.css and kit.css.
    A sticky pin holds the model; the flow of chapter panels scrolls over it. */
 
 .stage{position:relative}
@@ -6,7 +6,8 @@
 .pin canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .pin.dragging canvas{cursor:grabbing}
 /* dark theme, wide screens: the pale model would sit behind light text, so the copy side is shaded */
-.scrim{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 36%,transparent 58%)}
+.scrim{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 36%,transparent 58%);transition:opacity .25s var(--out)}
+.stage.focusing .scrim,.stage.zoomed .scrim{opacity:0}
 [data-theme="dark"] .scrim{display:block}
 /* no 3D available: a quiet disc where the model would be. The copy carries the page. */
 .stage.no-gl .pin canvas{display:none}
@@ -15,7 +16,10 @@
 .flow{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .flow a,.flow button{pointer-events:auto}
 .panel{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav) + 24px) 0 48px}
-.copy{max-width:min(420px,34vw);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.copy{max-width:min(420px,34vw);display:flex;flex-direction:column;gap:16px;align-items:flex-start;transition:opacity .25s var(--out)}
+/* during a close-up or a zoom the model fills the view, so the chapter copy steps back */
+.stage.focusing .panel .copy,.stage.zoomed .panel .copy{opacity:0}
+.stage.focusing .flow a,.stage.focusing .flow button,.stage.zoomed .flow a,.stage.zoomed .flow button{pointer-events:none}
 .panel.hero .copy{max-width:min(470px,36vw)}
 .copy .cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
 .step{color:var(--brand)}
@@ -37,8 +41,34 @@ html:not(.has-motion) .rail button:active{scale:.95}
 .leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .leads line{stroke:var(--ink);stroke-width:1}
 .leads circle{fill:var(--raised);stroke:var(--ink);stroke-width:1.5}
+.leads circle.hot{fill:var(--brand);stroke:var(--raised);stroke-width:2.5}
+.leads circle.hot.near{stroke:var(--ink)}
 .tags{position:absolute;inset:0;pointer-events:none}
 .tag{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 12px;border:0;border-radius:var(--r-pill);background:var(--raised);color:var(--ink);box-shadow:var(--shadow-sm);font:600 13px/20px var(--sans);white-space:nowrap;opacity:0;visibility:hidden}
+/* a label written as a button is a hotspot: pressing it moves the camera in to that part */
+button.tag{pointer-events:auto;cursor:pointer;min-height:36px;padding-left:10px;transition:background-color .2s,color .2s}
+button.tag::before{content:"";flex:none;width:8px;height:8px;border-radius:999px;background:var(--brand);transition:background-color .2s}
+button.tag::after{content:"";position:absolute;inset:-6px}
+button.tag:hover,button.tag.near{background:var(--ink);color:var(--on-ink)}
+button.tag:hover::before,button.tag.near::before{background:currentColor}
+button.tag:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+/* zoom buttons, right edge */
+.zoom{position:absolute;right:32px;top:50%;translate:0 -50%;z-index:2;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--raised);box-shadow:var(--shadow)}
+.zoom button,.focus-card header button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .2s,opacity .2s,scale .5s var(--bounce)}
+.zoom button:hover,.focus-card header button:hover{background:var(--surface)}
+.zoom button:disabled{opacity:.35;cursor:default;background:transparent}
+html:not(.has-motion) .zoom button:active{scale:.94}
+.zoom svg,.focus-card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* the card that names the part in close-up */
+.focus-card{position:fixed;left:72%;bottom:104px;z-index:3;translate:-50% 0;width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;gap:4px;padding:12px 12px 20px 24px;border-radius:var(--r-tile);background:var(--raised);color:var(--ink);box-shadow:var(--shadow);opacity:0;transition:opacity .2s var(--out)}
+.focus-card[hidden]{display:none}
+.focus-card.on{opacity:1}
+.has-motion .focus-card{transition:none}
+.focus-card:focus{outline:none}
+.focus-card header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.focus-card p{margin:0;padding-right:12px;color:var(--muted);font:400 15px/22px var(--sans)}
 
 @media (max-width:959px){
   /* the model takes the top band; each chapter's copy is a card at the bottom */
@@ -47,6 +77,9 @@ html:not(.has-motion) .rail button:active{scale:.95}
   .panel:not(.hero) .copy{padding:24px;border-radius:24px;background:var(--raised);box-shadow:var(--shadow)}
   [data-theme="dark"] .scrim{display:none}
   .rail{display:none}
+  .zoom{right:12px;top:calc(var(--nav) + 12px);translate:none}
+  .focus-card{left:16px;right:16px;bottom:16px;translate:none;width:auto}
+  button.tag{min-height:32px;padding:3px 10px 3px 8px}
   .tag{font-size:12px;line-height:18px;min-height:24px;padding:3px 8px}
 }
 @media (max-width:640px){

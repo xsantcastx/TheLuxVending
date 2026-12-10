@@ -1,4 +1,4 @@
-/* House style: tokens. Version 1.1.0
+/* House style: tokens. Version 1.2.0
    Every colour in a page comes from one of these names. Each has a Light and a Dark value.
    Brand: TheLuxVending emerald (checked with tools/contrast.mjs, all pass). To brand a site, change only the BRAND block (five values) and check it with tools/contrast.mjs. */
 

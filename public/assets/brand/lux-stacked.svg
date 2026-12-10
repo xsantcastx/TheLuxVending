@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="#111315"><title>The Lux Vending</title>
+<g fill="#047857" transform="translate(84 6) scale(1.5)"><path fill-rule="evenodd" d="M9 34 5.5 16.5 16 25 24 13 32 25 42.5 16.5 39 34ZM20.5 27.2h7a1.4 1.4 0 0 1 0 2.8h-7a1.4 1.4 0 0 1 0-2.8Z"/><rect x="9" y="37" width="30" height="4.5" rx="2.25"/><circle cx="5.5" cy="13" r="2.6"/><circle cx="42.5" cy="13" r="2.6"/><path d="M24 3l2.8 3.7L24 10.4l-2.8-3.7Z"/></g>
+<text x="120" y="102" text-anchor="middle" font-family="Urbanist, Figtree, Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="6">THE</text>
+<text x="124" y="152" text-anchor="middle" font-family="Urbanist, Figtree, Arial, sans-serif" font-weight="600" font-size="52" letter-spacing="18">LUX</text>
+<text x="122" y="184" text-anchor="middle" font-family="Urbanist, Figtree, Arial, sans-serif" font-weight="500" font-size="15" letter-spacing="7">VENDING</text>
+</svg>

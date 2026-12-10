@@ -38,7 +38,7 @@ interface Machine {
                   <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ p }}</li>
                 }
               </ul>
-              <div class="figure"><span class="caption">Monthly revenue</span><b>{{ m.range }}</b></div>
+              <div class="figure"><span class="caption">Estimated monthly revenue</span><b>{{ m.range }}</b></div>
             </article>
           }
         </div>
@@ -70,7 +70,7 @@ interface Machine {
           <div>
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg>
             <span class="stat">$250–600</span>
-            <p>Average monthly earnings per machine.</p>
+            <p>Estimated monthly earnings per machine. Not a guarantee: results depend on the location. <a href="/terms">Terms</a></p>
           </div>
         </div>
       </div>

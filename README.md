@@ -8,7 +8,8 @@ Landing pages for TheLuxVending: ATM, claw and vending machine placement.
 - The top of the page is the kit's 3D stage: one chapter per machine. Stage files: `src/styles/stage.css`, `public/kit/stage.js` (unchanged from the kit); the model: `public/kit/models/lux-machines.js`. three.js r128 loads from a CDN after the page starts; without it the copy still reads.
 
 - Angular 20, standalone components, prerendered to static HTML (`outputMode: "static"`).
-- UI follows the house style kit, version 1.1.0. Brand colour: emerald `#047857` (dark theme `#34d399`).
+- UI follows the house style kit, version 1.2.0. Brand colour: emerald `#047857` (dark theme `#34d399`).
+- Logo: a crown with a coin slot, in `public/assets/brand/` (mark, white mark, app icon, horizontal and stacked lockups, favicon and touch icon). The lockups set their words in Urbanist, so they need that font installed outside the site.
   Tokens and parts live in `src/styles/`; interactions in `public/kit/kit.js` (uses Motion from a CDN when it loads).
 - Hosted on Vercel. The contact form posts to a Vercel Function at `api/submitContactForm.ts`, which emails each lead.
 

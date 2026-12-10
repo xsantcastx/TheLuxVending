@@ -33,15 +33,15 @@ function load(src: string, integrity?: string): Promise<void> {
     <section class="stage" id="stage">
       <div class="pin">
         <div class="tags">
-          <span class="tag" data-at="-5.35,1.57,-0.49" data-d="-90,-70" data-w="0.65,1.4">Screen</span>
+          <button class="tag" type="button" data-id="atm-screen" data-at="-5.35,1.57,-0.49" data-d="-90,-70" data-w="0.65,1.4" data-zoom="3.2" data-note="A withdrawal: the screen confirms it and the cash slides out below.">Screen</button>
           <span class="tag" data-at="-5.22,1.36,-0.46" data-d="100,-30" data-w="0.7,1.4">Card reader</span>
           <span class="tag" data-at="-5.35,0.34,-0.63" data-d="-110,40" data-w="0.75,1.4">Cash vault</span>
-          <span class="tag" data-at="-2.2,1.45,-0.73" data-d="110,-60" data-w="1.65,2.4">Claw</span>
+          <button class="tag" type="button" data-id="claw" data-at="-2.2,1.45,-0.73" data-d="110,-60" data-w="1.65,2.4" data-zoom="4.2" data-view="10,24" data-note="One play: the claw drops into the prizes and grabs. The difficulty is adjustable.">Claw</button>
           <span class="tag" data-at="-2.15,1.02,-0.6" data-d="120,40" data-w="1.7,2.4">Prizes</span>
           <span class="tag" data-at="-2.39,0.42,-0.43" data-d="-100,40" data-w="1.7,2.4">Prize door</span>
           <span class="tag" data-at="0.45,1.45,-0.65" data-d="-120,-50" data-w="2.65,3.4">Snacks</span>
-          <span class="tag" data-at="0.45,0.6,-0.65" data-d="-120,40" data-w="2.7,3.4">Cold drinks</span>
-          <span class="tag" data-at="4.965,0.62,0.7" data-d="110,50" data-w="3.65,4.4">Coin slot</span>
+          <button class="tag" type="button" data-id="drinks" data-at="0.45,0.6,-0.65" data-d="-120,40" data-w="2.7,3.4" data-zoom="3.8" data-note="A sale: the can rolls forward and drops to the tray.">Cold drinks</button>
+          <button class="tag" type="button" data-id="coin-slot" data-at="4.965,0.62,0.7" data-d="110,50" data-w="3.65,4.4" data-zoom="3.4" data-view="16,22" data-note="One game: a coin goes in and the slide pushes home.">Coin slot</button>
           <span class="tag" data-at="3.29,0.55,0.1" data-d="-110,40" data-w="3.7,4.4">Ball return</span>
         </div>
       </div>
@@ -66,7 +66,7 @@ function load(src: string, integrity?: string): Promise<void> {
             <span class="label step">ATM · $3.50 a transaction</span>
             <h2 class="h-sec">Cash on hand for your customers.</h2>
             <p class="lead">A screen, a card reader and a locked cash vault. Full maintenance and 24/7 remote monitoring are included. Good for hotels, convenience stores, bars and clubs.</p>
-            <p class="label">Usually $200–500 a month</p>
+            <p class="label">Estimated $200–500 a month</p>
           </div></div>
         </div>
         <div class="panel" data-title="Claw">
@@ -74,7 +74,7 @@ function load(src: string, integrity?: string): Promise<void> {
             <span class="label step">Claw machine · $2 a play</span>
             <h2 class="h-sec">A game people come back to.</h2>
             <p class="lead">A claw, plush prizes and LED lighting, with adjustable difficulty. We restock the prizes. Good for restaurants, arcades and malls.</p>
-            <p class="label">Usually $150–350 a month</p>
+            <p class="label">Estimated $150–350 a month</p>
           </div></div>
         </div>
         <div class="panel" data-title="Vending">
@@ -82,7 +82,7 @@ function load(src: string, integrity?: string): Promise<void> {
             <span class="label step">Vending machine</span>
             <h2 class="h-sec">Snacks and cold drinks, almost anywhere.</h2>
             <p class="lead">40+ product choices, climate controlled, and it takes cards and phones. Automatic stock alerts tell us when to restock. Good for retail stores, gyms and schools.</p>
-            <p class="label">Usually $300–600 a month</p>
+            <p class="label">Estimated $300–600 a month</p>
           </div></div>
         </div>
         <div class="panel" data-title="Pool">

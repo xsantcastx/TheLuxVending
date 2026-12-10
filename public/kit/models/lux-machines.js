@@ -1,4 +1,4 @@
-/* TheLuxVending model for the house-style 3D stage (kit 1.1.0): four little shops side by side,
+/* TheLuxVending model for the house-style 3D stage (kit 1.2.0): four little shops side by side,
    each showing one of the items where it would earn: an ATM in a corner store, a claw machine in a
    diner, a vending machine in a gym, a pool table in a bar. Built in code; shop names are generic.
 
@@ -14,7 +14,12 @@
      3  vending machine: the glass door swings open      (a part turns on a hinge)
      4  pool table: the balls and cue arrive             (things arrive one after another)
      5  your corner: a green outline marks the floor each item needs   (mark)
-   Everything is set from f alone, so scrolling back plays it in reverse. */
+   Hotspots (s.on(id) runs 0 to 1 while that part is in close-up):
+     atm-screen   the screen changes to "Take your cash" and a note slides out of the dispenser
+     claw         the claw drops into the prizes and closes
+     drinks       a can rolls off the bottom shelf into the pickup tray
+     coin-slot    a coin drops into the slot and the slide pushes home
+   Everything is set from f and s alone, so scrolling back plays it in reverse. */
 window.luxMachines = function(k){
   var T3 = k.T3, m = k.mat, box = k.box, cyl = k.cyl, ball = k.ball, ss = k.ss;
   var ROW = -0.75, AX = -5.35, CX = -2.25, VX = 0.45, PX = 4.35, PZ0 = 0.1;
@@ -72,6 +77,16 @@ window.luxMachines = function(k){
     c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '400 28px ' + FONT; c.fillText('Please insert your card', w / 2, h * 0.52);
     c.fillStyle = '#34d399'; c.fillRect(w / 2 - 48, h * 0.64, 96, 60);
   }, true, 0, 1.57, FZ + 0.011);
+  var cashScreen = sign(atm, 0.3, 0.21, 512, 360, function(c, w, h){
+    var g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#0b3d2e'); g.addColorStop(1, '#0f6b4f');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '600 44px ' + FONT; c.fillText('Take your cash', w / 2, h * 0.42);
+    c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '400 28px ' + FONT; c.fillText('Thank you', w / 2, h * 0.58);
+    c.fillStyle = '#34d399'; c.fillRect(w / 2 - 70, h * 0.7, 140, 10);
+  }, true, 0, 1.57, FZ + 0.012);
+  cashScreen.material.transparent = true; cashScreen.material.opacity = 0; cashScreen.visible = false;
+  var bill = k.group(atm, 0, 1.075, FZ - 0.02);
+  box(bill, 0.15, 0.004, 0.11, k.S({color: k.C('#9fc7a8'), roughness: 0.9}), 0, 0, 0.055, 0);
   for (var i = 0; i < 4; i++) { [-1, 1].forEach(function(s){ box(atm, 0.035, 0.022, 0.015, m.chrome, s * 0.19, 1.645 - i * 0.045, FZ + 0.012, 0.004); }); }
   box(atm, HW - 0.1, 0.07, 0.05, gloss, 0, 1.36, FZ + 0.01, 0.01);
   box(atm, 0.08, 0.008, 0.01, brandGlow, 0.13, 1.36, FZ + 0.036, 0);
@@ -108,12 +123,15 @@ window.luxMachines = function(k){
   [-1, 1].forEach(function(s){ cyl(claw, 0.008, 0.008, GH, m.chrome, s * (W / 2 - 0.05), BH + GH / 2, -D / 2 + 0.05, 10); });
   box(claw, W - 0.08, 0.02, 0.02, m.chrome, 0, BH + GH - 0.04, -D / 2 + 0.05, 0.004);
   box(claw, 0.02, 0.02, D - 0.1, m.chrome, 0.05, BH + GH - 0.04, 0, 0.004);
-  cyl(claw, 0.004, 0.004, 0.24, m.chrome, 0.05, BH + GH - 0.17, 0.02, 8);
-  cyl(claw, 0.03, 0.035, 0.05, m.chrome, 0.05, BH + GH - 0.31, 0.02, 24);
+  var grab = k.group(claw, 0.05, BH + GH - 0.05, 0.02), fingers = [];
+  var cable = cyl(grab, 0.004, 0.004, 1, m.chrome, 0, 0, 0, 8);
+  var head = k.group(grab, 0, -0.26, 0);
+  cyl(head, 0.04, 0.045, 0.06, m.chrome, 0, 0, 0, 24);
   for (var q = 0; q < 3; q++) {
-    var arm = k.group(claw, 0.05, BH + GH - 0.34, 0.02);
+    var arm = k.group(head, 0, -0.03, 0);
     arm.rotation.y = q * Math.PI * 2 / 3;
-    box(arm, 0.008, 0.09, 0.008, m.chrome, 0.03, -0.04, 0, 0).rotation.z = 0.35;
+    var finger = box(arm, 0.012, 0.12, 0.012, m.chrome, 0.04, -0.05, 0, 0);
+    finger.rotation.z = 0.35; fingers.push(finger);
   }
   /* the hood: corner posts, glass, roof, lights and topper sign. It lifts away as one piece. */
   var hood = k.group(claw, 0, 0, 0);
@@ -175,6 +193,9 @@ window.luxMachines = function(k){
       else { box(vend, 0.1, 0.18, 0.05, mat, x, y + 0.102, 0.08, 0.02); }
     }
   });
+  /* the can that drops when the drinks are in close-up: it stands at the front of the second shelf */
+  var dropCan = k.group(vend, -IW / 2 + 0.04 + 3.5 * (IW - 0.08) / 7, 0.3 + rowH + 0.087, 0.15);
+  cyl(dropCan, 0.032, 0.032, 0.15, k.S({color: k.C('#c8473f'), roughness: 0.3, metalness: 0.5}), 0, 0, 0, 20);
   /* header sign */
   box(vend, VW + 0.01, 0.22, VD + 0.01, black, 0, VH + 0.11, 0, 0.015);
   sign(vend, VW - 0.02, 0.2, 600, 166, function(c, w, h){
@@ -224,6 +245,11 @@ window.luxMachines = function(k){
   [-1, 1].forEach(function(s){ cyl(pool, 0.05, 0.05, 0.01, m.rubber, 0, TH - 0.03, s * (WD / 2 - 0.11), 24); });
   box(pool, 0.24, 0.09, 0.04, m.chrome, L / 2 - 0.45, 0.62, WD / 2 - 0.03, 0.01);        /* coin mechanism */
   box(pool, 0.04, 0.012, 0.012, m.rubber, L / 2 - 0.5, 0.64, WD / 2 - 0.008, 0);
+  var slide = k.group(pool, L / 2 - 0.4, 0.6, WD / 2 + 0.02);
+  box(slide, 0.13, 0.035, 0.14, m.chrome, 0, 0, 0.05, 0.008);
+  box(slide, 0.1, 0.06, 0.025, black, 0, 0, 0.125, 0.008);
+  var coin = cyl(pool, 0.02, 0.02, 0.004, k.S({color: k.C('#c9b26a'), roughness: 0.3, metalness: 0.9}), L / 2 - 0.5, 0.72, WD / 2 + 0.05, 20);
+  coin.rotation.x = Math.PI / 2;
   box(pool, 0.02, 0.12, 0.3, gloss, -L / 2 + 0.04, 0.55, 0, 0.01);                       /* ball return */
   cyl(pool, 0.015, 0.015, 0.01, m.chrome, L / 2 - 0.2, 0.5, WD / 2 - 0.045, 16).rotation.x = Math.PI / 2;  /* cash box lock */
   /* the rack: 15 balls in a triangle, the cue ball and a cue. They arrive in chapter 4. */
@@ -383,7 +409,8 @@ window.luxMachines = function(k){
     height: 2.4,
     /* narrow screens: frame all four shops in the overview, one shop in its chapter */
     fit: function(f){ var close = ss(0.2, 0.8, f) * (1 - ss(4.2, 4.8, f)); return {w: 12.8 - 9.2 * close, h: 2.6}; },
-    update: function(f){
+    update: function(f, s){
+      var hs = s || {on: function(){ return 0; }};
       /* chapter 1: the vault door swings open, and closes again on the way to chapter 2 */
       vault.rotation.y = -1.85 * ss(0.3, 0.95, f) * (1 - ss(1.4, 1.9, f));
       /* chapter 2: the hood lifts up and back, thinning as it goes; it returns on the way to chapter 3 */
@@ -396,11 +423,26 @@ window.luxMachines = function(k){
       /* chapter 3: the glass door swings open; it closes on the way to chapter 4 */
       door.rotation.y = 1.75 * ss(2.3, 2.95, f) * (1 - ss(3.4, 3.9, f));
       /* chapter 4: the balls drop onto the table one after another, then the cue */
-      rack.forEach(function(g, i){ k.arrive(g, ss(3.35 + i * 0.025, 3.75 + i * 0.025, f)); });
+      rack.forEach(function(g, i){ k.arrive(g, ss(3.2 + i * 0.018, 3.55 + i * 0.018, f)); });
       /* chapter 5: an outline marks the floor each item needs */
       var mk = ss(4.4, 4.95, f);
       markMat.opacity = 0.95 * mk;
       marks.forEach(function(x){ x.visible = mk > 0.01; });
+
+      /* hotspots */
+      var a = hs.on('atm-screen');
+      cashScreen.visible = a > 0.01; cashScreen.material.opacity = ss(0, 0.5, a);
+      bill.position.z = FZ - 0.02 + 0.1 * ss(0.3, 1, a);
+      var c = hs.on('claw'), drop = ss(0, 0.6, c), shut = ss(0.6, 1, c);
+      head.position.y = -0.26 - 0.24 * drop;
+      cable.scale.y = 0.26 + 0.24 * drop; cable.position.y = -cable.scale.y / 2;
+      for (var fi = 0; fi < 3; fi++) { fingers[fi].rotation.z = 0.35 - 0.3 * shut; }
+      var d = hs.on('drinks'), roll = ss(0, 0.35, d), fall = ss(0.35, 1, d);
+      dropCan.position.set(-IW / 2 + 0.04 + 3.5 * (IW - 0.08) / 7, 0.3 + rowH + 0.087 - (rowH + 0.05) * fall * fall, 0.15 + 0.08 * roll + 0.03 * fall);
+      dropCan.rotation.x = 1.3 * fall;
+      var p = hs.on('coin-slot'), coinIn = ss(0, 0.45, p), push = ss(0.4, 0.8, p);
+      coin.position.y = 0.72 - 0.08 * coinIn; coin.visible = p > 0.01 && coinIn < 0.98;
+      slide.position.z = WD / 2 + 0.02 - 0.11 * push;
     }
   };
 };

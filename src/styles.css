@@ -12,7 +12,8 @@ main{padding-top:calc(var(--nav) + 24px)}
 .cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
 
 /* ---------- nav mark: the crown logo keeps its own colours in both themes ---------- */
-.mark .logo{width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--photo) url('/assets/logoi.png') center/120% no-repeat;box-shadow:var(--shadow-sm)}
+.mark .logo{width:36px;height:36px;flex:none;background:var(--brand);-webkit-mask:url('/assets/brand/lux-mark.svg') center/contain no-repeat;mask:url('/assets/brand/lux-mark.svg') center/contain no-repeat}
+.foot .mark .logo{background:var(--accent)}
 
 /* ---------- hero ---------- */
 .intro{padding:40px 0 var(--sec)}
@@ -56,6 +57,8 @@ main.flush{padding-top:0}
 }
 /* phones: the hero keeps one button (the other is in the dock) */
 @media(max-width:640px){.panel.hero .btn-line{display:none}}
+/* phones: a hotspot's card sits above the dock, not under it */
+@media(max-width:959px){body:has(.dock) .focus-card{bottom:calc(84px + env(safe-area-inset-bottom))}}
 
 /* ---------- FAQ ---------- */
 .faq{display:flex;flex-direction:column;gap:12px}
@@ -74,8 +77,6 @@ main.flush{padding-top:0}
 .done{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:16px 0}
 
 /* ---------- policies: shown only when their link is followed ---------- */
-.policy{display:none;scroll-margin-top:calc(var(--nav) + 16px)}
-.policy:target{display:flex}
 
 /* the nav carries four links plus the action: drop the tagline before anything wraps */
 .nav nav a{white-space:nowrap}
@@ -90,3 +91,14 @@ main.flush{padding-top:0}
   .result .big{font-size:44px}
   .stat{font-size:36px;line-height:40px}
 }
+
+/* ---------- privacy and terms pages ---------- */
+.legal-page{padding:calc(var(--nav) + 48px) 0 var(--sec)}
+.doc{max-width:44em;margin:0 auto;padding:48px;border-radius:var(--r-card);background:var(--raised);box-shadow:var(--shadow-sm)}
+.doc h1{margin:0 0 8px}
+.doc h2{margin:36px 0 8px;font:600 20px/28px var(--display)}
+.doc p,.doc li{color:var(--muted)}
+.doc ul{padding-left:20px}
+.doc li+li{margin-top:6px}
+@media(max-width:640px){.doc{padding:28px 20px}}
+.doc p+p{margin-top:12px}

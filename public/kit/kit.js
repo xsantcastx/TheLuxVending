@@ -1,4 +1,4 @@
-/* House style: interactions. Version 1.1.0
+/* House style: interactions. Version 1.2.0
    Works on its own with CSS fallbacks. When Motion's global build (window.Motion) is loaded first,
    presses, hovers, reveals and the picker use real springs. Reduced motion turns all of it off.
 
