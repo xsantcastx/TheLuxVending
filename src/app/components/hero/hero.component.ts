@@ -127,6 +127,9 @@ export class HeroComponent {
     // It runs outside Angular: its scroll and pointer listeners must not trigger change detection.
     afterNextRender(() => {
       appRef.whenStable().then(() => zone.runOutsideAngular(async () => {
+        // Building the scene is the heaviest work on the page: wait until the page has loaded and the browser is idle.
+        if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }));
+        await new Promise((r) => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 200)));
         try {
           await load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
             'sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==');

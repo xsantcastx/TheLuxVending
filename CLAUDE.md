@@ -50,7 +50,8 @@
 - Waiting on the client for phone, email and legal name (`src/app/locations.ts`).
 - Google Business Profile: not set up yet (skipped on 2026-12-10). Use the same Google account as Search Console.
 - Vercel project avatar still shows the Angular logo; upload `public/assets/brand/lux-icon-512.png` in Settings → Avatar.
-- Known issues / tech debt: no lint script. `public/kit/stage.js` has two changes not yet in the house style kit (camera hold near chapters, crane move between close views).
+- Speed: PageSpeed mobile 68 (SEO/a11y/best practices 100). Its 3.8 s blocking time is mostly software WebGL in the test (creating the context takes 1.2 s there, 10 ms on a real GPU). Raising the lab score would need a still image in the hero until the first interaction.
+- Known issues / tech debt: no lint script. `public/kit/stage.js` has two changes not yet in the house style kit (camera hold near chapters, crane move between close views, phone quality: no antialiasing on dense screens, pixel ratio 1.5 and 1024 shadows on phones).
 
 ## Decisions log
 - 2026-12-10: Contact form sends through Brevo's API instead of Office 365 SMTP, which needed a mailbox password on the server.
@@ -62,3 +63,5 @@
 - 2026-12-10: SEO: home title targets "Free ATM & Vending Machine Placement in Florida"; structured data uses Organization with areaServed Florida (not LocalBusiness, which needs an address we don't have).
 - 2026-12-10: Search Console verified as a domain property by DNS TXT, sitemap submitted. www and vercel.app redirect permanently to theluxvending.com.
 - 2026-12-10: SPF is `v=spf1 include:secureserver.net include:spf.brevo.com -all`, so Brevo's mail passes SPF; secureserver.net also covers Microsoft 365.
+- 2026-12-10: Vercel Web Analytics (Pro, no cookies) counts page views and a "Lead" event on form send (business type only). Bing Webmaster Tools imported from Search Console; sitemap submitted.
+- 2026-12-10: Speed: the 3D stage starts once the page has loaded and the browser is idle, with lighter settings on phones. `/kit/*` is cached for a day like `/assets/*`.

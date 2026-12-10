@@ -340,8 +340,11 @@ function create(opts){
 
   function build(){
     var T3 = window.THREE;
-    var renderer = new T3.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    /* phones: fewer pixels and a smaller shadow map. On dense screens antialiasing costs a lot to set up and is barely visible. */
+    var dpr0 = window.devicePixelRatio || 1, phone = Math.min(screen.width, screen.height) < 768 || (navigator.hardwareConcurrency || 8) <= 4;
+    var dpr = Math.min(dpr0, phone ? 1.5 : 2);
+    var renderer = new T3.WebGLRenderer({canvas: canvas, antialias: dpr0 < 1.5, alpha: true, powerPreference: 'high-performance'});
+    renderer.setPixelRatio(dpr);
     renderer.outputEncoding = T3.sRGBEncoding;
     renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.72;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
@@ -366,7 +369,7 @@ function create(opts){
     var pm = new T3.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
     var key = new T3.DirectionalLight(0xfff1dc, 1.5);
-    key.position.set(-8, 14, 9); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    key.position.set(-8, 14, 9); key.castShadow = true; key.shadow.mapSize.setScalar(phone ? 1024 : 2048);
     var sc = key.shadow.camera; sc.left = -7.5; sc.right = 7.5; sc.top = 7.5; sc.bottom = -7.5; sc.near = 1; sc.far = 45;
     key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 5;
     scene.add(key);
@@ -546,7 +549,7 @@ function create(opts){
       render(f, 0, 0);
       var url = canvas.toDataURL('image/jpeg', 0.86);
       renderer.setClearColor(0x000000, 0); side = keepSide; dScale = keepScale;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); resize();
+      renderer.setPixelRatio(dpr); resize();
       return url;
     }
     function redraw(){ painted.forEach(function(p){ var c = p[0].image; p[1](c.getContext('2d'), c.width, c.height); p[0].needsUpdate = true; }); }
