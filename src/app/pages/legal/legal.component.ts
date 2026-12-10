@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { HeaderComponent } from '../../components/header/header.component';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { setSeo } from '../../seo';
 import { AREA, BUSINESS } from '../../locations';
 
 // The privacy policy and terms of use. Facts about the business come from locations.ts;
@@ -119,7 +119,12 @@ export class LegalComponent {
 
   constructor() {
     const t = this.page === 'privacy' ? 'Privacy policy' : 'Terms of use';
-    inject(Title).setTitle(`${t} | TheLuxVending`);
-    inject(Meta).updateTag({ name: 'description', content: `${t} for theluxvending.com.` });
+    setSeo({
+      title: `${t} | TheLuxVending`,
+      description: this.page === 'privacy'
+        ? 'How TheLuxVending collects, uses and protects the information you send through theluxvending.com.'
+        : 'The terms for using theluxvending.com, including how earnings estimates and machine placement work in Florida.',
+      path: '/' + this.page
+    });
   }
 }
