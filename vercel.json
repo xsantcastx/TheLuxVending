@@ -6,6 +6,8 @@
   "outputDirectory": "dist/vending-landing/browser",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.theluxvending.com" }], "destination": "https://theluxvending.com/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "theluxvending.vercel.app" }], "destination": "https://theluxvending.com/:path*", "permanent": true },
     { "source": "/stamford", "destination": "/", "permanent": true },
     { "source": "/miami", "destination": "/", "permanent": true }
   ],
