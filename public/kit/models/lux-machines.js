@@ -379,6 +379,11 @@ window.luxMachines = function(k){
   var shopParts = [[], [], [], []], shopMats = [[], [], [], []], shopMeshes = [[], [], [], []];
   var ops = [1, 1, 1, 1];
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lin = function(a, b, v){ return k.clamp((v - a) / (b - a), 0, 1); };
+  /* a door swings a little past open and settles back */
+  function settle(t){ if (calm || t <= 0 || t >= 1) { return k.ss(0, 1, t); } var u = t - 1; return 1 + 2.2 * u * u * u + 1.2 * u * u; }
+  /* a ball falls, lands and hops once */
+  function bounce(t){ if (calm) { return k.ss(0, 1, t); } if (t < 0.72) { var q = t / 0.72; return q * q; } return 1 - 0.07 * Math.sin(Math.PI * (t - 0.72) / 0.28); }
   function underHood(o){ for (var a = o; a; a = a.parent) { if (a === hood) { return true; } } return false; }
   k.root.children.forEach(function(ch){
     if (ch.userData.keep || marks.indexOf(ch) >= 0) { return; }
@@ -412,18 +417,21 @@ window.luxMachines = function(k){
     update: function(f, s){
       var hs = s || {on: function(){ return 0; }};
       /* chapter 1: the vault door swings open, and closes again on the way to chapter 2 */
-      vault.rotation.y = -1.85 * ss(0.3, 0.95, f) * (1 - ss(1.4, 1.9, f));
+      vault.rotation.y = -1.85 * settle(lin(0.3, 0.95, f)) * (1 - ss(1.4, 1.9, f));
       /* chapter 2: the hood lifts up and back, thinning as it goes; it returns on the way to chapter 3 */
-      var up = ss(1.3, 1.95, f) * (1 - ss(2.4, 2.9, f));
+      var up = settle(lin(1.3, 1.95, f)) * (1 - ss(2.4, 2.9, f));
       hood.position.set(0, up * 1.4, -up * 1.1);
       /* the other shops fade away while a shop has its chapter */
       var iso = ss(0.3, 0.8, f) * (1 - ss(4.2, 4.7, f));
-      for (var si = 0; si < 4; si++) { ops[si] = 1 - iso * ss(0.12, 0.62, Math.abs(f - (si + 1))); shopOpacity(si, ops[si]); }
-      fadeHood((1 - ss(0.45, 0.9, up)) * ops[1]);
+      for (var si = 0; si < 4; si++) { ops[si] = 1 - iso * ss(0.55, 0.95, Math.abs(f - (si + 1))); shopOpacity(si, ops[si]); }
+      fadeHood((1 - ss(0.45, 0.9, Math.min(1, up))) * ops[1]);
       /* chapter 3: the glass door swings open; it closes on the way to chapter 4 */
-      door.rotation.y = 1.75 * ss(2.3, 2.95, f) * (1 - ss(3.4, 3.9, f));
+      door.rotation.y = 1.75 * settle(lin(2.3, 2.95, f)) * (1 - ss(3.4, 3.9, f));
       /* chapter 4: the balls drop onto the table one after another, then the cue */
-      rack.forEach(function(g, i){ k.arrive(g, ss(3.2 + i * 0.018, 3.55 + i * 0.018, f)); });
+      rack.forEach(function(g, i){
+        var t = lin(3.2 + i * 0.018, 3.55 + i * 0.018, f);
+        g.visible = t > 0.001; g.position.y = g.userData.y0 + 0.9 * (1 - bounce(t)); g.scale.setScalar(Math.max(0.001, Math.min(1, t * 4)));
+      });
       /* chapter 5: an outline marks the floor each item needs */
       var mk = ss(4.4, 4.95, f);
       markMat.opacity = 0.95 * mk;

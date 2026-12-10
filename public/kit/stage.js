@@ -507,8 +507,12 @@ function create(opts){
     }
     resize();
     function render(f, mx, my, yaw, pit, v){
-      var i = Math.min(Math.max(0, N - 2), Math.floor(f)), t = sm(clamp(f - i, 0, 1)), a = K[i], b = K[Math.min(K.length - 1, i + 1)];
+      /* the camera holds still near each chapter, so a view settles while its copy is read */
+      var i = Math.min(Math.max(0, N - 2), Math.floor(f)), t = sm(clamp((f - i - 0.08) / 0.84, 0, 1)), a = K[i], b = K[Math.min(K.length - 1, i + 1)];
       var turn = a[0] + (b[0] - a[0]) * t, el = a[1] + (b[1] - a[1]) * t, d = (a[2] + (b[2] - a[2]) * t) * dScale;
+      /* between two close views far apart, the camera rises and pulls back on the way, like a crane */
+      var sx = b[3] - a[3], sz = b[5] - a[5], near = Math.min(a[2], b[2]) / Math.max(a[2], b[2]), arc = Math.sin(Math.PI * t) * near * near;
+      d += 0.75 * Math.sqrt(sx * sx + sz * sz) * arc * dScale; el += 10 * arc;
       baseView[0] = turn; baseView[1] = el;
       if (!side) {
         /* fit the base into the top band of a narrow screen */
